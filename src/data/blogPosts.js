@@ -91,7 +91,7 @@ export const blogPosts = [
         title: 'Want Us to Run the Test for You?',
         paragraphs: [
           'At BrandPixo, we help small businesses get found on Google and on AI tools like ChatGPT. We will run a full AI visibility check on your business across ChatGPT, Gemini, Perplexity and Google, and send you a simple report with your score and the exact fixes you need.',
-          '[Get your free marketing audit](/contact), or message us on WhatsApp at +91 76508 37963 or email hello@brandpixo.com.',
+          '[Get your free marketing audit](/contact), or message us on WhatsApp at +91 82193 33539 or email hello@brandpixo.com.',
           'You can also explore our [SEO services](/services/seo) and [custom website development](/services/custom-website) to see how we help businesses grow.'
         ]
       },

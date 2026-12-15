@@ -55,12 +55,12 @@ export default function Footer() {
           <h4>Connect</h4>
           <ul className={styles.contactList}>
             <li><a href="mailto:hello@brandpixo.com" className="hover-target"><FiMail /> hello@brandpixo.com</a></li>
-            <li><a href="https://wa.me/917650837963" target="_blank" rel="noreferrer" className="hover-target"><FiMessageCircle /> +91 76508 37963</a></li>
+            <li><a href="https://wa.me/918219333539" target="_blank" rel="noreferrer" className="hover-target"><FiMessageCircle /> +91 82193 33539</a></li>
             <li><Link to="/contact" className="hover-target"><FiArrowUpRight /> Get a Quote</Link></li>
           </ul>
-          <a href="https://wa.me/917650837963" target="_blank" rel="noreferrer" className={`${styles.qrCard} hover-target`}>
-            <img src="/qr-whatsapp-7650837963.svg" alt="QR code to chat with BrandPixo on WhatsApp at +91 76508 37963" width="96" height="96" loading="lazy" />
-            <span><strong>Scan to chat</strong>WhatsApp<br />+91 76508 37963</span>
+          <a href="https://wa.me/918219333539" target="_blank" rel="noreferrer" className={`${styles.qrCard} hover-target`}>
+            <img src="/qr-whatsapp-8219333539.svg" alt="QR code to chat with BrandPixo on WhatsApp at +91 82193 33539" width="96" height="96" loading="lazy" />
+            <span><strong>Scan to chat</strong>WhatsApp<br />+91 82193 33539</span>
           </a>
         </div>
       </div>
