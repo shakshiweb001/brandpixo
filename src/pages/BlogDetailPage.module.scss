@@ -93,6 +93,11 @@
 .postNav strong { font-size: .85rem; line-height: 1.35; }
 .notFound { min-height: 70vh; display: grid; place-items: center; text-align: center; }
 
+/* Keep long titles clear of the decorative icons on smaller laptops. */
+@media (max-width: 1400px) {
+  .heroCopy h1 { max-width: calc(100% - 175px); }
+}
+
 @media (max-width: $tablet) {
   .page { padding-top: 6.5rem; }
   .hero, .article { width: min(100% - 1.5rem, 760px); }
@@ -104,8 +109,8 @@
   .relatedCard { grid-template-columns: 120px 1fr; }
   .relatedCard img { width: 120px; height: 68px; }
   .heroCopy { margin: 3.5rem 0 2rem; }
-  .iconStack { top: 3.5rem; right: 0; transform: scale(.62); transform-origin: top right; opacity: .85; }
-  .heroCopy h1 { font-size: clamp(3.1rem, 16vw, 5rem); line-height: .88; letter-spacing: -3px; }
+  .iconStack { top: 3.1rem; right: 0; transform: scale(.5); transform-origin: top right; opacity: .85; }
+  .heroCopy h1 { max-width: calc(100% - 85px); font-size: clamp(3.1rem, 16vw, 5rem); line-height: .88; letter-spacing: -3px; }
   .heroPhoto { margin-bottom: 4rem; padding: .65rem; }
   .openingGrid { margin-bottom: 4rem; }
   .articleSection { margin-bottom: 3.5rem; }
@@ -117,6 +122,7 @@
 }
 
 @media (max-width: 480px) {
+  .heroCopy h1 { max-width: 100%; }
   .heroMeta { align-items: flex-start; }
   .heroMeta div { flex-direction: column; align-items: flex-end; gap: .25rem; }
   .photoPair { grid-template-columns: 1fr; gap: 1.5rem; }
