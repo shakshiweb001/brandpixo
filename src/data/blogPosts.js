@@ -1,5 +1,214 @@
 export const blogPosts = [
   {
+    slug: 'chatgpt-ads-in-india',
+    title: 'ChatGPT Ads in India: Cost, Setup and Who Should Try Them',
+    metaTitle: 'ChatGPT Ads in India: Cost & Setup Guide | BrandPixo',
+    metaDescription: 'ChatGPT ads in India start at ₹725 a day. See cost per click, step-by-step setup, what OpenAI doesn\'t allow and which businesses should try them.',
+    focusKeyword: 'ChatGPT ads in India',
+    category: 'Paid Ads',
+    readTime: '7 min read',
+    date: 'December 23, 2026',
+    datePublished: '2026-12-23',
+    dateModified: '2026-12-23',
+    image: '/blog/chatgpt-ads-india-featured.jpg',
+    imageAlt: 'Two Indian business owners planning ChatGPT ads on a laptop',
+    excerpt: 'ChatGPT ads in India start at ₹725 a day. This guide covers what the ads cost, how to set them up step by step, and who should try them now.',
+    intro: 'ChatGPT ads in India are live, and any eligible business can start with a daily budget of ₹725. You don\'t need an agency or an invitation. You do need a proper landing page, a credit card and a product that OpenAI allows. That last point trips up many Indian businesses. Clinics, loan companies and law firms mostly can\'t run these ads yet, and you can\'t send clicks straight to WhatsApp or Instagram.',
+    sections: [
+      {
+        title: 'What are ChatGPT ads and who sees them?',
+        blocks: [
+          { text: 'ChatGPT ads are sponsored cards that appear below the chatbot\'s reply. Each card shows your brand name, logo, headline, short description and link, with an ad label. If someone asks for help choosing a CRM or a course, and your ad suits that conversation, it can show up there.' },
+          { text: 'In India, they show to logged-in adults on the Free plan and the ₹399 a month Go plan. People on Plus, Pro, Business, Enterprise and Education plans don\'t see them.' },
+          { image: { src: '/blog/ai-chatbot-on-phone.jpg', alt: 'Man using an AI chatbot on his phone beside a laptop' } },
+          { heading: 'Do ads change the answers?' },
+          { text: 'No. OpenAI says ads don\'t influence the answers, so paying won\'t get you recommended in the reply itself. That takes strong content, reviews and SEO. [Take this 5-minute test](/blog/is-your-business-invisible-on-chatgpt) to see whether AI can find your business.' }
+        ]
+      },
+      {
+        title: 'How much do ChatGPT ads cost in India?',
+        blocks: [
+          { text: 'The minimum budget in India is ₹725 a day per campaign for accounts billed in rupees. That is about ₹21,750 for 30 days, plus GST. There is no fixed price per click. Prices come from an auction, so your cost depends on your topic, your bid and the competition.' },
+          { image: { src: '/blog/chatgpt-ads-india-cost.jpg', alt: 'Hands counting ₹500 notes to plan a ChatGPT ads budget' } },
+          { heading: 'How the daily budget works' },
+          { text: 'Your daily budget is an average, not a hard cap. On a ₹725 budget, you could be charged up to:' },
+          {
+            list: [
+              '₹1,450 in one day, which is twice your budget',
+              '₹5,075 in one week (Sunday to Saturday), which is seven times your budget'
+            ]
+          },
+          { text: 'If you need a firm limit, choose a campaign-total budget instead.' },
+          { heading: 'What is the cost per click?' },
+          { text: 'Two published results give a rough idea:' },
+          {
+            list: [
+              'upGrowth: ₹13.67 per click, with a click-through rate of 4.25%',
+              'DigiStreet: about ₹34 per click, with a click-through rate of 1.55%'
+            ]
+          },
+          { text: 'These are early signals, not benchmarks. upGrowth\'s figure came from one campaign over a few days, and the agency expects rates to rise.' },
+          { text: 'Here is what ₹21,750 could get you. The ₹100 row is our own cautious case, and the 2% enquiry rate is an assumption.' },
+          {
+            table: {
+              headers: ['Cost per click', 'Clicks in 30 days', 'Enquiries at 2%'],
+              rows: [
+                ['₹13.67', 'About 1,590', 'About 32'],
+                ['₹34', 'About 640', 'About 13'],
+                ['₹100', 'About 217', 'About 4']
+              ]
+            }
+          },
+          { heading: 'Bidding changes on 1 January 2027' },
+          { text: 'Many older guides tell you to set a maximum bid. OpenAI is retiring that option on 1 January 2027. Target CPC replaces Max CPC for click campaigns, and Target CPA replaces Max Bid for conversion campaigns. A target is an average, not a ceiling, so some clicks will cost more.' },
+          { heading: 'GST and payment' },
+          { text: 'You pay by credit card, which is charged when your unpaid spend reaches a set threshold. OpenAI\'s billing page doesn\'t mention UPI for ads.' },
+          { text: 'Keep 18% GST in your plan, which takes ₹21,750 to about ₹25,665. If you are GST-registered, reverse charge may apply, so check your first invoice with your CA.' },
+          { image: { src: '/blog/chatgpt-ads-credit-card-payment.jpg', alt: 'Person paying for online ads with a credit card on a laptop' } }
+        ]
+      },
+      {
+        title: 'How to set up ChatGPT ads step by step',
+        blocks: [
+          {
+            steps: [
+              { title: 'Create your account.', text: 'Go to [ChatGPT Ads Manager](https://ads.openai.com) at ads.openai.com, sign in with your OpenAI login and enter your registered business name.' },
+              { title: 'Choose country, currency and time zone carefully.', text: 'You can\'t change these later. Most Indian businesses need India, INR and Indian Standard Time.' },
+              { title: 'Add billing details.', text: 'Your ads won\'t run until this is done.' },
+              { title: 'Check your website.', text: 'It must not block OpenAI\'s bots, OAI-AdsBot and OAI-SearchBot. Ask your developer to check robots.txt and your firewall.' },
+              { title: 'Set up conversion tracking.', text: 'Open Tools, then Conversions, install the pixel and send a test enquiry.' },
+              { title: 'Create a campaign.', text: 'Pick Views, Clicks or Conversions. You can\'t change this later, and Clicks is the safer start if your tracking is new.' },
+              { title: 'Set your budget.', text: 'The setup screen may fill in ₹2,900 a day, so change it to ₹725 if that is your plan.' },
+              { title: 'Choose your locations.', text: 'Target all of India, or narrow it to states, cities and postal codes where available. New accounts may only reach their home country at first.' },
+              { title: 'Create your ads.', text: 'Add context hints, a landing page link and at least three versions of your ad.' },
+              { title: 'Submit for review.', text: 'OpenAI checks ads against its policies before they run.' }
+            ]
+          }
+        ]
+      },
+      {
+        title: 'How to write context hints and ad copy',
+        blocks: [
+          { text: 'This platform uses context hints instead of a keyword list. A hint is a short line describing the conversation where your product would be useful.' },
+          {
+            table: {
+              headers: ['Keyword thinking', 'Better context hint'],
+              rows: [
+                ['billing software', 'A shop owner looking for an easy way to make GST invoices'],
+                ['CRM software', 'A founder choosing a first CRM for a five-person sales team']
+              ]
+            }
+          },
+          { text: 'Hints don\'t guarantee that your ad will show in a particular chat.' },
+          { text: 'The ad form gives you 50 characters for the headline and 100 for the description. Here is a made-up example:' },
+          {
+            list: [
+              'Headline: GST Billing Software for Small Shops',
+              'Description: Create GST invoices in minutes and track payments on your phone. Try it free for 14 days.'
+            ]
+          },
+          { text: 'Send people to a page about that exact offer, not your homepage.' }
+        ]
+      },
+      {
+        title: 'ChatGPT ads vs Google Ads vs Meta Ads',
+        blocks: [
+          { text: 'Google Ads is still the safer first choice when people already search for what you sell. The newer platform works better as an extra channel for buyers who are still comparing.' },
+          {
+            table: {
+              headers: ['', 'ChatGPT ads', 'Google Search ads', 'Meta ads'],
+              rows: [
+                ['Where ads show', 'Below the chatbot\'s answers', 'On Google search results', 'Facebook and Instagram'],
+                ['Targeting is based on', 'The conversation', 'The search term', 'Interests, behaviour and audiences'],
+                ['Buyer\'s mindset', 'Researching and comparing', 'Ready to find or buy', 'Browsing']
+              ]
+            }
+          },
+          { text: 'If your total ad budget is under ₹30,000 a month, get one channel working before you split it.' }
+        ]
+      },
+      {
+        title: 'Who should try ChatGPT ads?',
+        blocks: [
+          { text: 'These ads suit businesses whose customers compare options before they buy. You are a good fit if you sell:' },
+          {
+            list: [
+              'Software and SaaS',
+              'B2B services, such as marketing, IT, design or consulting',
+              'Courses and training',
+              'Higher-value online products, such as electronics or furniture'
+            ]
+          },
+          { text: 'You should also have a fast landing page, conversion tracking and around ₹22,000 plus GST to test with.' },
+          { image: { src: '/blog/who-should-try-chatgpt-ads.jpg', alt: 'Indian business team standing together in a modern office' } }
+        ]
+      },
+      {
+        title: 'Who should wait, or can\'t advertise yet?',
+        blocks: [
+          { text: 'Some Indian businesses can\'t advertise here at all right now. OpenAI\'s ad policy, updated on 21 December 2026, is stricter outside the US.' },
+          {
+            table: {
+              headers: ['Business type', 'Current position in India'],
+              rows: [
+                ['Clinics, hospitals and healthcare', 'Generally not allowed'],
+                ['Loans, credit cards and other financial services', 'Not allowed unless OpenAI approves you'],
+                ['Lawyers and legal services', 'Not allowed'],
+                ['Individual property or job listings', 'Not allowed'],
+                ['Alcohol, tobacco, gambling and dating apps', 'Not allowed'],
+                ['Political ads', 'Not allowed']
+              ]
+            }
+          },
+          { text: 'It also makes sense to wait if:' },
+          {
+            list: [
+              'You sell only through Instagram or WhatsApp. You need a website first.',
+              'You need customers today. An electrician or a tiffin service will usually do better with Google Ads and a Google Business Profile.'
+            ]
+          }
+        ]
+      },
+      {
+        title: 'A simple 30-day test plan',
+        blocks: [
+          { image: { src: '/blog/chatgpt-ads-30-day-test-plan.jpg', alt: 'Pen circling the 30th on a calendar for a 30-day ad test plan' } },
+          {
+            list: [
+              'Week 1: Set up tracking, build one landing page and launch one Clicks campaign.',
+              'Weeks 2 and 3: Let it run, then pause weak ads and write new versions of the best ones.',
+              'Week 4: Compare cost per enquiry with your Google or Meta campaigns. Spend more only if the enquiries are good.'
+            ]
+          }
+        ]
+      },
+      {
+        title: 'Is it worth trying now?',
+        blocks: [
+          { text: 'ChatGPT ads in India are worth a small test if your customers research before buying and your category is allowed. Start at ₹725 a day, give it 30 days and judge it on enquiries.' },
+          { text: 'If your website isn\'t ready, fix that first, because every click you pay for lands there. BrandPixo helps businesses with [landing page development](/services/landing-page), SEO, social media and performance marketing. [Contact us](/contact), write to hello@brandpixo.com or message us on WhatsApp at +91 78079 10801.' }
+        ]
+      },
+      {
+        title: 'Frequently asked questions',
+        faqs: [
+          { q: 'Are ChatGPT ads available in India?', a: 'Yes. Ads started showing in late August 2026, and Indian businesses can now buy them directly through OpenAI\'s Ads Manager.' },
+          { q: 'How do I advertise on ChatGPT in India?', a: 'Sign up at ads.openai.com, add your business and billing details, create a campaign and submit your ads for review.' },
+          { q: 'Can small businesses run these ads?', a: 'Yes, as long as your product is allowed and you have a proper website. Start with one campaign and one offer.' },
+          { q: 'Can I send ad clicks to WhatsApp or Instagram?', a: 'No. OpenAI\'s policy doesn\'t allow ads to link to Instagram or directly to messaging chats. Send people to your website and add a WhatsApp button there.' }
+        ]
+      }
+    ],
+    faqs: [
+      { q: 'Are ChatGPT ads available in India?', a: 'Yes. Ads started showing in late August 2026, and Indian businesses can now buy them directly through OpenAI\'s Ads Manager.' },
+      { q: 'How do I advertise on ChatGPT in India?', a: 'Sign up at ads.openai.com, add your business and billing details, create a campaign and submit your ads for review.' },
+      { q: 'Can small businesses run these ads?', a: 'Yes, as long as your product is allowed and you have a proper website. Start with one campaign and one offer.' },
+      { q: 'Can I send ad clicks to WhatsApp or Instagram?', a: 'No. OpenAI\'s policy doesn\'t allow ads to link to Instagram or directly to messaging chats. Send people to your website and add a WhatsApp button there.' }
+    ],
+    pullQuote: 'Start at ₹725 a day, give it 30 days and judge it on enquiries.',
+    related: ['is-your-business-invisible-on-chatgpt', 'local-seo-for-small-businesses']
+  },
+  {
     slug: 'is-your-business-invisible-on-chatgpt',
     title: 'Is Your Business Invisible on ChatGPT? A 5-Minute Test',
     metaTitle: 'Is Your Business Invisible on ChatGPT? 5-Minute Test | BrandPixo',

@@ -63,6 +63,7 @@ const articleWordCount = (post) => [
     ...(section.paragraphs || []),
     ...(section.list || []),
     section.closing || '',
+    ...(section.blocks || []).flatMap((block) => [block.heading || '', block.text || '', ...(block.list || []), ...(block.steps || []).flatMap((step) => [step.title, step.text])]),
     ...(section.faqs || []).flatMap((item) => [item.q, item.a])
   ])
 ].join(' ').trim().split(/\s+/).length;

@@ -51,6 +51,14 @@
 .articleList { margin: 1.5rem 0 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; list-style: none; }
 .articleList li { position: relative; padding: .9rem 1rem .9rem 2.25rem; border: 1px solid rgba(24,24,24,.13); border-radius: 10px; background: rgba(255,255,255,.58); color: #4e4a43; }
 .articleList li::before { content: '✓'; position: absolute; left: .9rem; color: $hover-accent; font-weight: 800; }
+.subHeading { margin: 2.75rem 0 .9rem; color: $dark; font-size: clamp(1.45rem, 2.4vw, 1.95rem); font-weight: 700; line-height: 1.2; letter-spacing: -.5px; }
+.sectionPhoto { margin: 2rem 0; padding: .7rem; background: $white; box-shadow: 0 18px 40px rgba(24,24,24,.14); }
+.sectionPhoto:last-child { margin-bottom: 0; }
+.sectionPhoto img { width: 100%; height: auto; aspect-ratio: 3 / 2; display: block; object-fit: cover; }
+.stepList { margin: 1.5rem 0 0; padding: 0; display: grid; gap: .75rem; list-style: none; counter-reset: step; }
+.stepList li { position: relative; padding: 1rem 1.15rem 1rem 3.9rem; border: 1px solid rgba(24,24,24,.13); border-radius: 12px; background: rgba(255,255,255,.58); color: #4e4a43; font-size: 1.05rem; line-height: 1.6; counter-increment: step; }
+.stepList li::before { content: counter(step); position: absolute; left: 1rem; top: 1rem; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 9px; background: $primary; color: $dark; font-size: .9rem; font-weight: 800; }
+.stepList strong { color: $dark; }
 .inlineLink { margin-top: .5rem; display: inline-flex; align-items: center; gap: .4rem; border-bottom: 2px solid $primary; color: $dark; font-weight: 800; }
 .serviceLinks { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .65rem; }
 .serviceLinks a { padding: .7rem .9rem; display: inline-flex; align-items: center; gap: .35rem; border: 1px solid rgba(24,24,24,.18); border-radius: 999px; background: rgba(255,255,255,.7); font-size: .75rem; font-weight: 800; }

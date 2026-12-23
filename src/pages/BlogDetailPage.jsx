@@ -13,6 +13,21 @@ const fadeUp = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } }
 };
 
+const renderTable = (table) => (
+  <div className={styles.tableWrap}><table><thead><tr>{table.headers.map((header) => <th key={header}>{header}</th>)}</tr></thead><tbody>{table.rows.map((row) => <tr key={row[0]}>{row.map((cell) => <td key={cell}>{cell}</td>)}</tr>)}</tbody></table></div>
+);
+
+// Sections can use `blocks` when text, sub-headings, photos, tables and steps need a set order.
+const renderBlock = (block, index) => {
+  if (block.heading) return <h3 key={index} className={styles.subHeading}>{block.heading}</h3>;
+  if (block.text) return <p key={index}>{renderRich(block.text, styles.textLink)}</p>;
+  if (block.image) return <figure key={index} className={styles.sectionPhoto}><img src={block.image.src} alt={block.image.alt} width="1200" height="800" loading="lazy" decoding="async" /></figure>;
+  if (block.table) return <React.Fragment key={index}>{renderTable(block.table)}</React.Fragment>;
+  if (block.list) return <ul key={index} className={styles.articleList}>{block.list.map((item) => <li key={item}>{renderRich(item, styles.textLink)}</li>)}</ul>;
+  if (block.steps) return <ol key={index} className={styles.stepList}>{block.steps.map((step) => <li key={step.title}><strong>{step.title}</strong> {renderRich(step.text, styles.textLink)}</li>)}</ol>;
+  return null;
+};
+
 export default function BlogDetailPage() {
   const { slug } = useParams();
   const post = getBlogPost(slug);
@@ -48,6 +63,7 @@ export default function BlogDetailPage() {
 
   // Match each guide to the most relevant commercial service pages.
   const articleServiceMap = {
+    'chatgpt-ads-in-india': ['performance-marketing', 'landing-page', 'seo'],
     'is-your-business-invisible-on-chatgpt': ['seo', 'custom-website', 'social-media'],
     'what-is-a-brand-identity': ['brand-identity', 'graphic-design', 'ui-ux'],
     'how-to-choose-a-web-design-agency': ['custom-website', 'wordpress', 'ui-ux'],
@@ -116,11 +132,12 @@ export default function BlogDetailPage() {
         {post.sections.map((section, index) => (
           <React.Fragment key={section.title}>
             <motion.section id={`section-${index + 1}`} className={styles.articleSection} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-80px' }} variants={fadeUp}>
-              <span>0{index + 1} / Insight</span>
+              <span>{String(index + 1).padStart(2, '0')} / Insight</span>
               <h2>{section.title}</h2>
               {section.paragraphs?.map((paragraph) => <p key={paragraph}>{renderRich(paragraph, styles.textLink)}</p>)}
               {section.body && <p>{section.body}</p>}
-              {section.table && <div className={styles.tableWrap}><table><thead><tr>{section.table.headers.map((header) => <th key={header}>{header}</th>)}</tr></thead><tbody>{section.table.rows.map((row) => <tr key={row[0]}>{row.map((cell) => <td key={cell}>{cell}</td>)}</tr>)}</tbody></table></div>}
+              {section.blocks?.map(renderBlock)}
+              {section.table && renderTable(section.table)}
               {section.list && <ul className={styles.articleList}>{section.list.map((item) => <li key={item}>{renderRich(item, styles.textLink)}</li>)}</ul>}
               {section.faqs && <div className={styles.articleFaqs}>{section.faqs.map((item) => <div key={item.q}><h3>{item.q}</h3><p>{item.a}</p></div>)}</div>}
               {section.closing && <p>{renderRich(section.closing, styles.textLink)}</p>}
