@@ -13,7 +13,7 @@ const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://brandpixo.com').repl
 const SHARE_IMAGE = `${SITE_URL}/brandpixo-share.png`;
 const LOGO = `${SITE_URL}/logo.png`;
 const EMAIL = 'hello@brandpixo.com';
-const PHONE = '+91-82193-33539';
+const PHONE = '+91-78079-10801';
 // Markets BrandPixo serves; used in Organization and Service schema.
 const SERVICE_COUNTRIES = [['India', 'IN'], ['United Kingdom', 'GB'], ['United States', 'US'], ['Canada', 'CA'], ['Australia', 'AU'], ['United Arab Emirates', 'AE']];
 const AREA_SERVED = SERVICE_COUNTRIES.map(([name]) => ({ '@type': 'Country', name }));

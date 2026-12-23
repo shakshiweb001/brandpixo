@@ -48,7 +48,7 @@ export default function Contact() {
           </div>
           <div className={styles.infoItem}>
             <span className={styles.label}>WhatsApp Us</span>
-            <a href="https://wa.me/918219333539" target="_blank" rel="noreferrer" className={styles.val}>+91 82193 33539</a>
+            <a href="https://wa.me/917807910801" target="_blank" rel="noreferrer" className={styles.val}>+91 78079 10801</a>
           </div>
           <div className={styles.infoItem}>
             <span className={styles.label}>Based in</span>

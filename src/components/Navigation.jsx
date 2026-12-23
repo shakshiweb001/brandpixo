@@ -205,7 +205,7 @@ export default function Navigation() {
             <button className={styles.modalClose} onClick={() => setProjectOpen(false)} aria-label="Close project enquiry"><FiX /></button>
             {!submitted ? (
               <>
-                <div className={styles.modalIntro}><span>Start a project</span><h2 id="project-modal-title">Tell us what you’re ready to build.</h2><p>A few useful details are enough. Our team will reply with a clear next step within one business day.</p><div><a href="mailto:hello@brandpixo.com"><FiMail /> hello@brandpixo.com</a><a href="https://wa.me/918219333539" target="_blank" rel="noreferrer"><FaWhatsapp /> +91 82193 33539</a></div></div>
+                <div className={styles.modalIntro}><span>Start a project</span><h2 id="project-modal-title">Tell us what you’re ready to build.</h2><p>A few useful details are enough. Our team will reply with a clear next step within one business day.</p><div><a href="mailto:hello@brandpixo.com"><FiMail /> hello@brandpixo.com</a><a href="https://wa.me/917807910801" target="_blank" rel="noreferrer"><FaWhatsapp /> +91 78079 10801</a></div></div>
                 <form className={styles.modalForm} method="post" onSubmit={submitProjectBrief}>
                   <label>Name<input name="name" placeholder="Your name" required autoFocus /></label>
                   <label>Email<input name="email" type="email" placeholder="you@company.com" required /></label>

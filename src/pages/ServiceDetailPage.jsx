@@ -77,7 +77,7 @@ export default function ServiceDetailPage() {
           <p className={styles.lead}>{service.tagline}</p>
           <div className={styles.bannerActions}>
             <Link to="/contact" className={styles.bannerPrimary}>Start a project <FiArrowUpRight /></Link>
-            <a href="https://wa.me/918219333539" target="_blank" rel="noreferrer" className={styles.bannerSecondary}><FaWhatsapp /> WhatsApp an expert</a>
+            <a href="https://wa.me/917807910801" target="_blank" rel="noreferrer" className={styles.bannerSecondary}><FaWhatsapp /> WhatsApp an expert</a>
           </div>
           <ul className={styles.bannerFeatures} aria-label={`What's included in ${service.title}`}>
             {service.features.slice(0, 4).map((feature) => <li key={feature.title}>{feature.title}</li>)}
@@ -189,7 +189,7 @@ export default function ServiceDetailPage() {
           ))}
           <div className={styles.contactCard}>
             <span>Start a conversation</span>
-            <a href="https://wa.me/918219333539" target="_blank" rel="noreferrer"><FaWhatsapp /><div><small>WhatsApp an expert</small><strong>+91 82193 33539</strong></div></a>
+            <a href="https://wa.me/917807910801" target="_blank" rel="noreferrer"><FaWhatsapp /><div><small>WhatsApp an expert</small><strong>+91 78079 10801</strong></div></a>
             <a href="mailto:hello@brandpixo.com"><FiMail /><div><small>Email us</small><strong>hello@brandpixo.com</strong></div></a>
             <Link to="/contact" className={`${styles.ctaLink} hover-target`}>Get in touch <FiArrowRight /></Link>
           </div>
@@ -259,7 +259,7 @@ export default function ServiceDetailPage() {
       <section className={styles.bottomCta}>
         <div><span>Build with BrandPixo</span><h2>Is your business ready for the <em>digital leap?</em></h2><p>Let’s shape a premium digital experience around your next stage of growth.</p></div>
         <div className={styles.ctaContact}>
-          <a href="https://wa.me/918219333539" target="_blank" rel="noreferrer"><FaWhatsapp /><span><small>WhatsApp an expert</small><strong>+91 82193 33539</strong></span></a>
+          <a href="https://wa.me/917807910801" target="_blank" rel="noreferrer"><FaWhatsapp /><span><small>WhatsApp an expert</small><strong>+91 78079 10801</strong></span></a>
           <a href="mailto:hello@brandpixo.com"><FiMail /><span><small>Email us</small><strong>hello@brandpixo.com</strong></span></a>
           <Link to="/contact" className={`${styles.ctaLink} hover-target`}>Start your project <FiArrowRight /></Link>
         </div>
