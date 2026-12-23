@@ -33,7 +33,7 @@ export default function HomeHero() {
           </motion.p>
           <motion.div className={styles.actions} {...reveal(0.32)}>
             <Link to="/contact" className={styles.primary}>Discuss your website <FiArrowUpRight /></Link>
-            <Link to="/work" className={styles.secondary}>Explore our work</Link>
+            <Link to="/services" className={styles.secondary}>See our services</Link>
           </motion.div>
         </div>
 
@@ -46,38 +46,35 @@ export default function HomeHero() {
           <div className={styles.glow} aria-hidden="true" />
 
           <figure className={styles.browser}>
-            <div className={styles.browserBar} aria-hidden="true"><i /><i /><i /><span>livejunkfree.ca</span></div>
+            <div className={styles.browserBar} aria-hidden="true"><i /><i /><i /><span>Your website</span></div>
             <img
-              src="/projects/live-junk-free-website-card.webp"
-              alt="Live Junk Free junk removal website designed and built by BrandPixo"
+              src="/illustrations/hero-page.webp"
+              alt="Example website page with a clear headline, one main button, services and customer reviews"
               width="1000"
               height="1250"
               fetchPriority="high"
               decoding="async"
             />
-            <figcaption>Live Junk Free</figcaption>
           </figure>
 
           <motion.figure className={styles.appCard} style={{ y: driftUp }}>
             <img
-              src="/projects/arts-academy-school-website-card.webp"
-              alt="Arts Academy School website designed and built by BrandPixo"
-              width="1000"
-              height="1250"
+              src="/illustrations/hero-enquiry.webp"
+              alt="Example website enquiry form with name, phone and project fields"
+              width="800"
+              height="600"
               decoding="async"
             />
-            <figcaption>Arts Academy School</figcaption>
           </motion.figure>
 
           <motion.figure className={styles.clientCard} style={{ y: driftDown }}>
             <img
-              src="/projects/aqualyx-leeds-website-card.webp"
-              alt="Aqualyx Leeds aesthetic healthcare website designed and built by BrandPixo"
-              width="1000"
-              height="1250"
+              src="/illustrations/hero-mobile.webp"
+              alt="Example mobile page with large text and a message button"
+              width="600"
+              height="800"
               decoding="async"
             />
-            <figcaption>Aqualyx Leeds</figcaption>
           </motion.figure>
         </motion.div>
       </div>

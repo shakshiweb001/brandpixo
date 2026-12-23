@@ -310,8 +310,8 @@ export const blogPosts = [
           'Honest labelling of concept work and real client work.'
         ],
         link: {
-          label: 'See our selected work',
-          to: '/work'
+          label: 'Ask us these questions',
+          to: '/contact'
         }
       },
       {

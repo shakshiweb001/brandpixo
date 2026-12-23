@@ -11,8 +11,7 @@ import {
 } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import { blogPosts } from '../data/blogPosts';
-import { getProject, cardImage } from '../data/projectsData';
-import { serviceReading, serviceWork } from '../data/internalLinks';
+import { relatedServices, serviceReading } from '../data/internalLinks';
 import { servicesData } from '../data/servicesData';
 import styles from './ServiceDetailPage.module.scss';
 import StackedCheck from '../components/StackedCheck';
@@ -48,7 +47,7 @@ export default function ServiceDetailPage() {
     .filter(([id]) => id !== serviceId)
     .slice(0, 2);
   const readingPosts = (serviceReading[serviceId] || []).map((slug) => blogPosts.find((post) => post.slug === slug)).filter(Boolean);
-  const workProjects = (serviceWork[serviceId] || []).map((slug) => getProject(slug)).filter(Boolean);
+  const pairedServices = (relatedServices[serviceId] || []).filter(([id]) => servicesData[id]);
   const faqItems = service.defaultFaqs === false ? service.faqs : [
     ...service.faqs,
     {
@@ -88,7 +87,7 @@ export default function ServiceDetailPage() {
       <section className={styles.detailLayout}>
         <div className={styles.mainColumn}>
           <motion.div className={styles.heroMedia} initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75 }}>
-            <img src={service.heroImage} alt={`${service.title} services by BrandPixo`} fetchPriority="high" />
+            <img src={service.heroImage} alt={`Illustration for ${service.title} services by BrandPixo`} width="1600" height="960" fetchPriority="high" />
             <span>{service.category}</span>
           </motion.div>
 
@@ -196,7 +195,7 @@ export default function ServiceDetailPage() {
         </aside>
       </section>
 
-      {(readingPosts.length > 0 || workProjects.length > 0) && (
+      {(readingPosts.length > 0 || pairedServices.length > 0) && (
         <section className={styles.related}>
           {readingPosts.length > 0 && (
             <div>
@@ -212,19 +211,19 @@ export default function ServiceDetailPage() {
               </div>
             </div>
           )}
-          {workProjects.length > 0 && (
+          {pairedServices.length > 0 && (
             <div>
-              <span className={styles.eyebrow}><FiPlus /> Selected work</span>
-              <h2>Projects we have designed and built</h2>
+              <span className={styles.eyebrow}><FiPlus /> Often combined</span>
+              <h2>Services that work well together</h2>
               <div className={styles.relatedList}>
-                {workProjects.map((project) => (
-                  <Link key={project.slug} to={`/work/${project.slug}`} className={`${styles.relatedItem} hover-target`}>
-                    <img src={cardImage(project)} alt="" width="1000" height="1250" loading="lazy" decoding="async" />
-                    <div><span>{project.category}</span><strong>{project.title}</strong></div>
+                {pairedServices.map(([id, reason]) => (
+                  <Link key={id} to={`/services/${id}`} className={`${styles.relatedItem} hover-target`}>
+                    <img src={servicesData[id].heroImage} alt="" width="1600" height="960" loading="lazy" decoding="async" />
+                    <div><strong>{servicesData[id].title}</strong><small>{reason}</small></div>
                   </Link>
                 ))}
               </div>
-              <Link to="/work" className={styles.relatedAll}>View all work <FiArrowUpRight /></Link>
+              <Link to="/services" className={styles.relatedAll}>View all services <FiArrowUpRight /></Link>
             </div>
           )}
         </section>

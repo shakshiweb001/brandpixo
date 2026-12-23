@@ -1,8 +1,8 @@
-// No testimonials are published yet: the sample quotes and the /testimonials page were taken down.
-// Add an entry only when a client has written the quote and approved its use, for example:
+// Client reviews. The home page shows a "Client reviews" section as soon as this list has an entry.
+// Add an entry only when a client has written the review and approved its use, for example:
 // { id: 1, quote: '...', name: '...', role: '...', company: '...', category: 'Websites', featured: true, placeholder: false }
-// Entries with `placeholder: false` appear on the home page. Before adding one, restore the /testimonials
-// route (App.jsx), its links (Navigation.jsx, Footer.jsx) and its metadata (SEO.jsx).
+// The /testimonials page is switched off. To use it again, restore its route in App.jsx, its links in
+// Navigation.jsx and Footer.jsx, and its metadata in SEO.jsx.
 export const testimonials = [
 ].map((item) => ({ placeholder: true, ...item }));
 export const realTestimonials = testimonials.filter((item) => !item.placeholder);

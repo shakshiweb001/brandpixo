@@ -27,7 +27,7 @@
 .detailLayout { width: min(1400px, calc(100% - 3rem)); margin: 0 auto 7rem; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1.5rem; align-items: start; }
 .mainColumn { min-width: 0; padding: 1rem clamp(1.25rem,3vw,3rem) 3rem; border: 1px solid rgba(24,24,24,.07); border-radius: 28px; background: rgba(255,255,255,.72); box-shadow: 0 24px 60px rgba(24,24,24,.05); }
 .heroMedia { position: relative; margin-bottom: 2.5rem; }
-.heroMedia img { width: 100%; height: 520px; object-fit: cover; object-position: top center; border-radius: 22px; }
+.heroMedia img { width: 100%; height: 520px; object-fit: cover; object-position: center; border-radius: 22px; }
 .heroMedia span { position: absolute; left: 1.25rem; bottom: 1.25rem; padding: .7rem 1rem; border-radius: 999px; background: rgba(24,24,24,.88); color: $white; font-size: .72rem; font-weight: 800; text-transform: uppercase; backdrop-filter: blur(10px); }
 .sectionIntro { padding-bottom: 2rem; border-bottom: 1px solid rgba(24,24,24,.13); }
 .eyebrow { display: inline-flex; align-items: center; gap: .4rem; }
@@ -104,7 +104,7 @@
   .titleBanner { width: calc(100% - 2.5rem); margin: .5rem auto 2.5rem; padding: 1rem 0 0; }
   .titleBanner h1 { font-size: clamp(2.05rem, 9.4vw, 3rem); }
   .detailLayout { width: calc(100% - 1.5rem); margin-bottom: 4.5rem; }
-  .heroMedia img { height: 300px; border-radius: 18px; }
+  .heroMedia img { height: auto; aspect-ratio: 5 / 3; border-radius: 18px; }
   .sectionIntro h2 { font-size: clamp(2.5rem, 13vw, 4rem); }
   .offerGrid, .sidebar { grid-template-columns: 1fr; }
   .sideHeading, .contactCard { grid-column: auto; }
@@ -130,6 +130,7 @@
 .relatedItem img { width: 132px; height: 76px; display: block; border-radius: 11px; object-fit: cover; object-position: top center; }
 .relatedItem div { min-width: 0; display: grid; gap: .25rem; }
 .relatedItem span { color: rgba(17,17,17,.55); font-size: .72rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.relatedItem small { color: $muted; font-size: .88rem; line-height: 1.4; }
 .relatedItem strong { color: $dark; font-size: .98rem; font-weight: 600; line-height: 1.3; }
 .relatedAll { margin-top: 1.1rem; display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-weight: 600; border-bottom: 2px solid $primary; }
 @media (max-width: 900px) { .related { grid-template-columns: 1fr; gap: 2.5rem; margin-bottom: 4rem; } }

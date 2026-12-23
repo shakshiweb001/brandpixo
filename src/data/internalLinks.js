@@ -1,4 +1,4 @@
-// Internal-link map: which articles, projects and services each page should point to.
+// Internal-link map: which articles and services each page should point to.
 // Keeping this in one place makes it easy to adjust the site's linking structure.
 
 // Articles worth reading for each service page.
@@ -15,27 +15,16 @@ export const serviceReading = {
   'performance-marketing': ['core-web-vitals-for-small-business-websites', 'seo-friendly-blog-for-today', 'website-design-vs-seo'],
 };
 
-// Portfolio projects to show on each service page ("Selected work").
-export const serviceWork = {
-  'custom-website': ['the-convoke', 'specialty-pediatric-solutions', 'aleem-clubs'],
-  wordpress: ['arts-academy-school', 'aqualyx-leeds', 'live-junk-free'],
-  'landing-page': ['live-junk-free', 'aqualyx-leeds', 'the-convoke'],
-  shopify: ['elan-botanics', 'form-house', 'kora-studio'],
-  'ui-ux': ['pulse-habit', 'clover-finance', 'nordhaven-architecture'],
-  'graphic-design': ['kora-studio', 'paws-whiskers', 'sola-retreats'],
-  'brand-identity': ['aleem-clubs', 'morrow-legal', 'paws-whiskers'],
-  seo: ['specialty-pediatric-solutions', 'aqualyx-leeds', 'live-junk-free'],
-  'social-media': ['aleem-clubs', 'the-convoke', 'arts-academy-school'],
-  'performance-marketing': ['live-junk-free', 'voltly-energy', 'aqualyx-leeds'],
+// Services that are often combined with each service, with the reason shown on the page.
+export const relatedServices = {
+  'custom-website': [['ui-ux', 'Plan the screens before the build'], ['seo', 'Help people find the new site'], ['brand-identity', 'Give the site a consistent look']],
+  wordpress: [['seo', 'Help people find your pages'], ['ui-ux', 'Improve layout and navigation'], ['graphic-design', 'Add original visuals to your content']],
+  'landing-page': [['performance-marketing', 'Send the right visitors to the page'], ['ui-ux', 'Make the next step obvious'], ['graphic-design', 'Match the page to your ads']],
+  shopify: [['performance-marketing', 'Bring shoppers to the store'], ['seo', 'Get products and collections found'], ['brand-identity', 'Make the store recognisable']],
+  'ui-ux': [['custom-website', 'Turn the design into a working site'], ['wordpress', 'Build it so your team can edit it'], ['brand-identity', 'Set the style the screens follow']],
+  'graphic-design': [['brand-identity', 'Set the rules every design follows'], ['social-media', 'Put the designs in front of people'], ['landing-page', 'Carry the campaign onto the web']],
+  'brand-identity': [['custom-website', 'Bring the identity online'], ['graphic-design', 'Apply it to everyday materials'], ['social-media', 'Keep every post on brand']],
+  seo: [['custom-website', 'Fix structure and speed at the source'], ['wordpress', 'Publish and update pages easily'], ['performance-marketing', 'Get visits while rankings build']],
+  'social-media': [['graphic-design', 'Give posts a consistent look'], ['performance-marketing', 'Reach people beyond your followers'], ['brand-identity', 'Settle the look and tone first']],
+  'performance-marketing': [['landing-page', 'Give each campaign its own page'], ['graphic-design', 'Create the ad visuals'], ['seo', 'Build traffic that is not paid for']],
 };
-
-// Services shown on a project page, by the project's category.
-export const projectServices = {
-  websites: ['custom-website', 'ui-ux', 'seo'],
-  ecommerce: ['shopify', 'custom-website', 'ui-ux'],
-  apps: ['ui-ux', 'graphic-design', 'brand-identity'],
-};
-
-// Category slug (matches /work/<slug>) for a project.
-export const projectCategory = (project) => (project.type === 'app' ? 'apps' : project.type || 'websites');
-export const categoryLabels = { websites: 'website', ecommerce: 'ecommerce', apps: 'app design' };

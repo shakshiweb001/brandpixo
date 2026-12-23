@@ -51,14 +51,13 @@
 .cta p { margin-top: 1.4rem; color: $muted; }
 .cta a { background: $primary; color: $dark; }
 
-@media (max-width: $desktop) { .story { grid-template-columns: 1fr; } .photoCollage { min-height: 560px; } .principleGrid { grid-template-columns: 1fr 1fr; } .principleGrid article:last-child { grid-column: 1 / -1; } }
+@media (max-width: $desktop) { .story { grid-template-columns: 1fr; } .photoCollage { width: 100%; max-width: 640px; min-height: 0; aspect-ratio: 1 / .92; } .photoCollage figure:first-child { inset: 0 12% auto 0; aspect-ratio: 10 / 9; } .principleGrid { grid-template-columns: 1fr 1fr; } .principleGrid article:last-child { grid-column: 1 / -1; } }
 @media (max-width: $tablet) {
   .page { padding-top: 6rem; }
   .hero { width: calc(100% - 1.5rem); padding: 3rem 0 4rem; }
   .hero h1 { font-size: clamp(3.3rem, 16vw, 5.2rem); letter-spacing: -3px; }
   .heroBottom { flex-direction: column; }
   .story, .beliefBand, .principles { padding: 5rem .75rem; }
-  .photoCollage { min-height: 420px; }
   .storyCopy h2, .beliefBand h2, .sectionHeading h2 { font-size: clamp(3rem, 13vw, 4.3rem); letter-spacing: -3px; }
   .sectionHeading { grid-template-columns: 1fr; }
   .sectionHeading p { grid-column: auto; }

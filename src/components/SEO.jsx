@@ -4,7 +4,6 @@ import { useLocation } from 'react-router-dom';
 import { servicesData } from '../data/servicesData';
 import { blogPosts, getBlogPost } from '../data/blogPosts';
 import { homeFaqs } from '../data/homeFaqs';
-import { getProject, projects } from '../data/projectsData';
 import { siteInfo } from '../data/siteInfo';
 import { industries } from '../data/industriesData';
 
@@ -39,10 +38,6 @@ const staticMeta = {
     title: 'Digital Marketing Insights | BrandPixo',
     description: 'Read BrandPixo insights on SEO, branding, conversion, website design and digital marketing strategy for growing businesses.'
   },
-  '/work': {
-    title: 'Selected Website Projects | BrandPixo',
-    description: 'Explore selected BrandPixo website projects across healthcare, home services, education, membership and community-focused brands.'
-  },
   '/contact': {
     title: 'Contact BrandPixo | Digital Marketing Agency',
     description: 'Contact BrandPixo for SEO, social media marketing, branding, web design and performance campaigns. Start your project on WhatsApp.'
@@ -54,18 +49,6 @@ const staticMeta = {
   '/terms-and-conditions': {
     title: 'Terms and Conditions | BrandPixo',
     description: 'Read the terms governing use of the BrandPixo website, its content, service enquiries and intellectual property.'
-  },
-  '/work/websites': {
-    title: 'Website Projects | BrandPixo',
-    description: 'Explore website design and development projects by BrandPixo for healthcare, home services, education, membership and community brands.'
-  },
-  '/work/ecommerce': {
-    title: 'E-commerce Projects | BrandPixo',
-    description: 'Explore e-commerce website and online store design projects by BrandPixo, from skincare and furniture storefronts to conversion-focused shopping journeys.'
-  },
-  '/work/apps': {
-    title: 'Web App Projects | BrandPixo',
-    description: 'Explore app and web application interface design projects by BrandPixo, from fitness and finance apps to custom digital products.'
   }
 };
 
@@ -109,17 +92,6 @@ const routeDetails = (pathname) => {
     };
   }
 
-  if (pathname.startsWith('/work/')) {
-    const project = getProject(pathname.slice('/work/'.length));
-    if (project) return {
-      title: titleWithBrand(`${project.title} Case Study`),
-      description: truncate(project.intro, 155),
-      image: project.image,
-      type: 'website',
-      project,
-      breadcrumbs: [['Home', '/'], ['Work', '/work'], [project.title, pathname]]
-    };
-  }
   if (pathname.startsWith('/blog/')) {
     const post = getBlogPost(pathname.slice('/blog/'.length));
     if (post) return {
@@ -133,7 +105,7 @@ const routeDetails = (pathname) => {
   }
 
   if (staticMeta[pathname]) {
-    const labels = { '/about': 'About', '/services': 'Services', '/blog': 'Blog', '/pricing': 'Pricing', '/work': 'Work', '/work/websites': 'Websites', '/work/ecommerce': 'E-commerce', '/work/apps': 'Apps', '/contact': 'Contact', '/privacy-policy': 'Privacy Policy', '/terms-and-conditions': 'Terms and Conditions' };
+    const labels = { '/about': 'About', '/services': 'Services', '/blog': 'Blog', '/pricing': 'Pricing', '/contact': 'Contact', '/privacy-policy': 'Privacy Policy', '/terms-and-conditions': 'Terms and Conditions' };
     return {
       ...staticMeta[pathname],
       image: SHARE_IMAGE,
@@ -244,32 +216,15 @@ export default function SEO() {
     areaServed: AREA_SERVED,
     provider: { '@id': `${SITE_URL}/#organization` },
     url: canonical
-  } : meta.project ? {
-    '@context': 'https://schema.org',
-    '@type': 'CreativeWork',
-    name: meta.project.title,
-    description: meta.description,
-    image: socialImage,
-    genre: meta.project.category,
-    url: canonical,
-    inLanguage: 'en-IN',
-    creator: { '@id': `${SITE_URL}/#organization` },
-    isPartOf: { '@id': `${SITE_URL}/#website` }
   } : {
     '@context': 'https://schema.org',
-    '@type': { '/about': 'AboutPage', '/contact': 'ContactPage', '/work': 'CollectionPage', '/work/websites': 'CollectionPage', '/work/ecommerce': 'CollectionPage', '/work/apps': 'CollectionPage', '/services': 'CollectionPage', '/blog': 'CollectionPage' }[pathname] || 'WebPage',
+    '@type': { '/about': 'AboutPage', '/contact': 'ContactPage', '/services': 'CollectionPage', '/blog': 'CollectionPage' }[pathname] || 'WebPage',
     name: meta.title,
     description: meta.description,
     url: canonical,
     inLanguage: 'en-IN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
-    about: { '@id': `${SITE_URL}/#organization` },
-    ...(pathname === '/work' ? {
-      mainEntity: {
-        '@type': 'ItemList',
-        itemListElement: projects.map((project, index) => ({ '@type': 'ListItem', position: index + 1, name: project.title, url: `${SITE_URL}/work/${project.slug}` }))
-      }
-    } : {})
+    about: { '@id': `${SITE_URL}/#organization` }
   };
 
   const allServicesSchema = pathname === '/services' ? {

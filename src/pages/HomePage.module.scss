@@ -30,22 +30,19 @@
 .serviceGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .serviceGrid article { min-height: 370px; padding: 1.8rem; display: flex; flex-direction: column; border: 2px solid $dark; border-radius: 22px; background: $white; box-shadow: 0 7px 0 rgba(24,24,24,.15); }.serviceGrid article:nth-child(2) { background: $primary; }
 .serviceGrid article > div { margin-bottom: auto; display: flex; justify-content: space-between; }.serviceGrid article > div svg { font-size: 1.8rem; }.serviceGrid h3 { font-size: 1.8rem; }.serviceGrid p { margin-top: .7rem; color: $muted; line-height: 1.65; }.serviceGrid article > a { width: 46px; height: 46px; margin-top: 1.5rem; display: grid; place-items: center; border: 1px solid $dark; border-radius: 50%; }
-.projects { padding: 8rem max(2.5rem, calc((100% - 1400px) / 2)); background: $dark; color: $white; }
-.projectsHead { margin-bottom: 3.5rem; display: grid; grid-template-columns: 1.2fr .8fr; gap: 4rem; align-items: end; }
-.projectsHead > div > span { color: $primary; font-size: .7rem; font-weight: 800; letter-spacing: .14rem; text-transform: uppercase; }
-.projectsHead h2 { margin-top: .8rem; color: $white; font-size: clamp(3.2rem, 5.8vw, 6rem); line-height: .9; letter-spacing: -3px; }
-.projectsHead p { max-width: 480px; justify-self: end; color: rgba(255,255,255,.62); font-size: 1.05rem; line-height: 1.7; }
-.projectsIntro { justify-self: end; }.projectsIntro a { margin-top: 1rem; display: inline-flex; align-items: center; gap: .45rem; color: $white; font-weight: 800; }
-.projectGrid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3.5rem 1.25rem; }
-.projectGrid article { grid-column: span 6; min-width: 0; }
-.projectGrid article:last-child { grid-column: 4 / span 6; }
-.projectPreview { position: relative; height: clamp(360px, 48vw, 650px); display: block; overflow: hidden; border: 1px solid rgba(255,255,255,.22); background: #eeeeea; }
-.projectPreview iframe { width: 100%; height: 100%; display: block; border: 0; pointer-events: none; }
-.projectPreview > span { position: absolute; top: 1rem; left: 1rem; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid $dark; background: $primary; color: $dark; font-size: .72rem; font-weight: 800; }
-.projectMeta { padding-top: 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-top: 1px solid rgba(255,255,255,.16); }
-.projectMeta span { color: rgba(255,255,255,.55); font-size: .7rem; font-weight: 700; letter-spacing: .08rem; text-transform: uppercase; }
-.projectMeta h3 { margin-top: .35rem; font-size: clamp(1.6rem, 2.5vw, 2.35rem); }
-.projectMeta > a { width: 48px; height: 48px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; color: $white; font-size: 1.15rem; }
+.included { padding: 8rem max(2.5rem, calc((100% - 1400px) / 2)); background: $dark; color: $white; }
+.includedHead { margin-bottom: 3.5rem; display: grid; grid-template-columns: 1.2fr .8fr; gap: 4rem; align-items: end; }
+.includedHead > div > span { color: $primary; font-size: .7rem; font-weight: 800; letter-spacing: .14rem; text-transform: uppercase; }
+.includedHead h2 { margin-top: .8rem; color: $white; font-size: clamp(3.2rem, 5.8vw, 6rem); line-height: .9; letter-spacing: -3px; }
+.includedIntro { max-width: 480px; justify-self: end; }
+.includedIntro p { color: rgba(255,255,255,.68); font-size: 1.05rem; line-height: 1.7; }
+.includedIntro a { min-height: 44px; margin-top: .6rem; display: inline-flex; align-items: center; gap: .45rem; color: $white; font-weight: 800; }
+.includedIntro a:hover { color: $primary; }
+.includedGrid { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 3rem; list-style: none; }
+.includedGrid li { padding: 2rem 0 2.4rem; border-top: 1px solid rgba(255,255,255,.2); }
+.includedGrid svg { color: $primary; font-size: 1.7rem; }
+.includedGrid h3 { margin: 1.1rem 0 .5rem; color: $white; font-size: 1.4rem; line-height: 1.2; }
+.includedGrid p { max-width: 36ch; color: rgba(255,255,255,.68); line-height: 1.65; }
 .process { padding: 8rem max(2.5rem, calc((100% - 1400px) / 2)); background: #f0eee8; }
 .processLead { margin-bottom: 3rem; display: grid; grid-template-columns: 1.2fr .8fr; gap: .8rem 4rem; align-items: end; }.processLead > span { grid-column: 1 / -1; }.processLead h2 { margin: 0; }
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
@@ -64,8 +61,8 @@
 .journalCard small { margin-top: auto; display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; font-weight: 800; }
 .faqContact { padding: 0 max(2.5rem, calc((100% - 1400px) / 2)) 8rem; display: grid; gap: 2rem; background: linear-gradient(180deg, #fbfaf7 0%, #f3efe7 100%); }
 
-@media (max-width: $desktop) { .studio, .process { grid-template-columns: 1fr; gap: 4rem; }.serviceGrid { grid-template-columns: 1fr 1fr; }.serviceGrid article:last-child { grid-column: 1 / -1; }.sectionHead { grid-template-columns: 1fr; }.projectsHead { grid-template-columns: 1fr; gap: 1.5rem; }.projectsHead p, .projectsIntro { justify-self: start; }.proof { grid-template-columns: repeat(3, 1fr); gap: 2rem; }.proof p { grid-column: 1 / -1; padding: 1.5rem 0 0; border-left: 0; border-top: 1px solid rgba(24,24,24,.25); }.faqContact { padding-bottom: 6rem; } }
-@media (max-width: $tablet) { .studio, .statement, .services, .projects, .process, .faqContact { padding: 5rem .75rem; }.collage { min-height: 420px; }.studioCopy h2, .sectionHead h2, .projectsHead h2, .processLead h2, .statement h2 { font-size: clamp(3rem, 13vw, 4.3rem); letter-spacing: -3px; }.serviceGrid { grid-template-columns: 1fr; }.serviceGrid article:last-child { grid-column: auto; }.projectGrid { grid-template-columns: 1fr; gap: 3rem; }.projectGrid article, .projectGrid article:last-child { grid-column: auto; }.projectPreview { height: min(125vw, 560px); }.steps > div { grid-template-columns: 38px 1fr; }.steps p { grid-column: 2; }.proof { padding: 3rem 1rem; grid-template-columns: 1fr; }.proof p { grid-column: auto; }.cta { padding: 7rem .75rem; }.cta h2 { font-size: clamp(3.5rem, 15vw, 5.5rem); letter-spacing: -3px; } }
+@media (max-width: $desktop) { .studio, .process { grid-template-columns: 1fr; gap: 4rem; }.collage { width: 100%; max-width: 640px; min-height: 0; aspect-ratio: 1 / .92; }.collage figure:first-child { inset: 0 12% auto 0; aspect-ratio: 10 / 9; }.serviceGrid { grid-template-columns: 1fr 1fr; }.serviceGrid article:last-child { grid-column: 1 / -1; }.sectionHead { grid-template-columns: 1fr; }.includedHead { grid-template-columns: 1fr; gap: 1.5rem; }.includedIntro { justify-self: start; }.includedGrid { grid-template-columns: 1fr 1fr; }.proof { grid-template-columns: repeat(3, 1fr); gap: 2rem; }.proof p { grid-column: 1 / -1; padding: 1.5rem 0 0; border-left: 0; border-top: 1px solid rgba(24,24,24,.25); }.faqContact { padding-bottom: 6rem; } }
+@media (max-width: $tablet) { .studio, .statement, .services, .included, .process, .faqContact { padding: 5rem .75rem; }.studioCopy h2, .sectionHead h2, .includedHead h2, .processLead h2, .statement h2 { font-size: clamp(3rem, 13vw, 4.3rem); letter-spacing: -3px; }.serviceGrid { grid-template-columns: 1fr; }.serviceGrid article:last-child { grid-column: auto; }.includedGrid { grid-template-columns: 1fr; }.includedGrid li { padding: 1.5rem 0 1.7rem; }.steps > div { grid-template-columns: 38px 1fr; }.steps p { grid-column: 2; }.proof { padding: 3rem 1rem; grid-template-columns: 1fr; }.proof p { grid-column: auto; }.cta { padding: 7rem .75rem; }.cta h2 { font-size: clamp(3.5rem, 15vw, 5.5rem); letter-spacing: -3px; } }
 @media (max-width: $desktop) { .processLead { grid-template-columns: 1fr; }.steps { grid-template-columns: 1fr 1fr; } }
 @media (max-width: $tablet) { .journal { padding: 5rem .75rem; }.journalGrid { grid-template-columns: 1fr; }.steps { grid-template-columns: 1fr; }.steps > div { min-height: 0; }.steps > div > span { margin-bottom: 1.5rem; }.steps h3 { margin-top: 0; } }
 @media (max-width: $tablet) {  .statement p { margin-top: 2rem; } }

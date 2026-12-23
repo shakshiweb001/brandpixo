@@ -6,7 +6,7 @@ export const servicesData = {
     metaTitle: "Custom Website Development Services | BrandPixo",
     metaDescription: "Fast, custom-coded business websites built in React or WordPress. Unique design, clean code, strong SEO foundations and a site your team can update.",
     defaultFaqs: false,
-    heroImage: "/projects/the-convoke-website-card.webp",
+    heroImage: "/illustrations/custom-website.webp",
     aboutText: "A custom website is designed and coded for your business from the first line, so it looks the way your brand should look, loads quickly and does exactly what your customers need. We plan the structure around how people search and buy, design every page with intent, and build it with clean, modern code that is easy to maintain and ready to grow with you.",
     featuresHeading: "What our custom website development includes",
     features: [
@@ -139,7 +139,7 @@ export const servicesData = {
     metaTitle: "WordPress Website Development Services | BrandPixo",
     metaDescription: "Custom WordPress websites that load fast, rank well and are easy to edit. Theme development, speed fixes, redesigns and ongoing WordPress support.",
     defaultFaqs: false,
-    heroImage: "/projects/arts-academy-school-website-card.webp",
+    heroImage: "/illustrations/wordpress.webp",
     aboutText: "WordPress powers a large share of the web because it is flexible and easy to update. The problem is that many WordPress sites are slowed down by heavy page builders, too many plugins and themes that were never built for the business using them. We build lean, custom WordPress websites that look professional, load quickly and give your team a simple editor for day-to-day updates.",
     featuresHeading: "What our WordPress development covers",
     features: [
@@ -273,7 +273,7 @@ export const servicesData = {
     metaTitle: "Landing Page Design & Development | BrandPixo",
     metaDescription: "High-converting landing pages for Google and Meta ads. Clear copy, fast loading, strong calls to action and tracking set up so you can measure every lead.",
     defaultFaqs: false,
-    heroImage: "/projects/live-junk-free-website-card.webp",
+    heroImage: "/illustrations/landing-page.webp",
     aboutText: "A landing page has one job: get the visitor who clicked your ad or link to take the next step. That might be filling in a form, booking a call or messaging you on WhatsApp. We design and build focused landing pages with clear messaging, fast loading and tracking in place, so you can see exactly how many leads your campaigns are producing.",
     featuresHeading: "What our landing page service includes",
     features: [
@@ -402,7 +402,7 @@ export const servicesData = {
     metaTitle: "Shopify Store Development Services | BrandPixo",
     metaDescription: "Custom Shopify store design and development. Fast themes, clean product pages, smooth checkout, payment and shipping setup, and SEO built in.",
     defaultFaqs: false,
-    heroImage: "/projects/elan-botanics-card.webp",
+    heroImage: "/illustrations/shopify.webp",
     aboutText: "Shopify makes it easy to start selling online, but a store that actually converts needs more than a default theme. We design and develop Shopify stores around your products and customers: clear product pages, easy navigation, fast loading and a checkout that people finish. Whether you are launching a new store or fixing one that is not selling, we build it so it is simple for you to manage every day.",
     featuresHeading: "What our Shopify development includes",
     features: [
@@ -530,7 +530,7 @@ export const servicesData = {
     metaTitle: "UI/UX Design Services for Websites & Apps | BrandPixo",
     metaDescription: "UI/UX design for websites, web apps and mobile apps. User flows, wireframes, high-fidelity Figma designs and clickable prototypes ready for development.",
     defaultFaqs: false,
-    heroImage: "/projects/pulse-habit-app-card.webp",
+    heroImage: "/illustrations/ui-ux.webp",
     aboutText: "Good UI/UX design makes a website or app feel obvious to use. Visitors find what they need, understand what to do next and trust what they see. We design interfaces for websites, web apps and mobile apps, starting from how your users think and what they are trying to do, then shaping layouts, flows and visuals that make those tasks easy.",
     featuresHeading: "What our UI/UX design service covers",
     features: [
@@ -658,7 +658,7 @@ export const servicesData = {
     metaTitle: "Graphic Design Services for Businesses | BrandPixo",
     metaDescription: "Graphic design for social media, ads, brochures, packaging and presentations. On-brand, consistent visuals delivered in the right formats.",
     defaultFaqs: false,
-    heroImage: "/projects/kora-studio-card.webp",
+    heroImage: "/illustrations/graphic-design.webp",
     aboutText: "Every flyer, social post, brochure and ad shapes how people see your business. When visuals are inconsistent or rushed, a good business can look unprofessional. Our graphic design service creates clear, consistent designs that follow your brand, communicate one message well and are delivered in the exact formats you need for print and digital use.",
     featuresHeading: "What our graphic design service covers",
     features: [
@@ -780,7 +780,7 @@ export const servicesData = {
     metaTitle: "Brand Identity & Logo Design Services | BrandPixo",
     metaDescription: "Brand identity design for growing businesses: logo, colours, typography, brand voice and guidelines that keep every touchpoint consistent.",
     defaultFaqs: false,
-    heroImage: "/projects/aleem-clubs-website-card.webp",
+    heroImage: "/illustrations/brand-identity.webp",
     aboutText: "Your brand identity is how people recognise your business before they read a word: the logo, colours, typography, imagery and tone of voice. A strong identity makes a small business look established and makes it easier to charge what your work is worth. We create brand identities rooted in strategy, so every visual choice has a reason and works across your website, social media, print and packaging.",
     featuresHeading: "What our brand identity design includes",
     features: [
@@ -905,7 +905,7 @@ export const servicesData = {
     metaTitle: 'SEO Services for Small Businesses | BrandPixo',
     metaDescription: 'Technical SEO, keyword research, on-page optimisation and content that help your website rank on Google and turn search visits into enquiries.',
     defaultFaqs: false,
-    heroImage: '/projects/specialty-pediatric-solutions-website-card.webp',
+    heroImage: '/illustrations/seo.webp',
     aboutText: 'Most people looking for a business like yours start on Google. Our SEO service makes sure your website is technically sound, answers what those people are searching for, and gives them a clear reason to get in touch. We fix what stops search engines from understanding your site, build pages around the keywords that bring real enquiries, and report progress in plain language.',
     featuresHeading: 'What our SEO service covers',
     features: [
@@ -973,7 +973,7 @@ export const servicesData = {
     metaTitle: "Social Media Marketing Services | BrandPixo",
     metaDescription: "Social media management for Instagram, Facebook and LinkedIn: strategy, content calendars, post and reel design, captions, scheduling and monthly reports.",
     defaultFaqs: false,
-    heroImage: "/projects/aqualyx-leeds-website-card.webp",
+    heroImage: "/illustrations/social-media.webp",
     aboutText: "For many customers, your social media is the first place they check before contacting you. An inactive or inconsistent profile raises doubts, while a regular, well-designed feed builds trust. Our social media marketing service plans, creates and publishes content for Instagram, Facebook and LinkedIn, so your brand stays visible and your profiles turn followers into enquiries.",
     featuresHeading: "What our social media marketing covers",
     features: [
@@ -1102,7 +1102,7 @@ export const servicesData = {
     metaTitle: "Performance Marketing: Google & Meta Ads | BrandPixo",
     metaDescription: "Google Ads and Meta Ads campaigns managed for leads and sales. Targeting, ad creatives, landing pages, conversion tracking and clear monthly reporting.",
     defaultFaqs: false,
-    heroImage: "/projects/voltly-energy-card.webp",
+    heroImage: "/illustrations/performance-marketing.webp",
     aboutText: "Performance marketing means every rupee of ad spend is measured against real results: enquiries, calls, WhatsApp messages and sales. We plan, launch and manage Google Ads and Meta Ads campaigns, set up the tracking that shows what each campaign produces, and keep improving targeting, creatives and landing pages so your cost per lead comes down over time.",
     featuresHeading: "What our performance marketing covers",
     features: [

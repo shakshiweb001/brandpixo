@@ -26,8 +26,8 @@ export default function AboutPage() {
 
       <section className={styles.story}>
         <div className={styles.photoCollage}>
-          <figure><img src="/projects/aqualyx-leeds-website-card.webp" alt="Aqualyx Leeds website designed by BrandPixo" width="1000" height="1250" loading="lazy" decoding="async" /></figure>
-          <figure><img src="/projects/arts-academy-school-website-card.webp" alt="Arts Academy School website designed by BrandPixo" width="1000" height="1250" loading="lazy" decoding="async" /></figure>
+          <figure><img src="/illustrations/about-process.webp" alt="The four BrandPixo project stages: discover, define, design and deliver" width="1000" height="900" loading="lazy" decoding="async" /></figure>
+          <figure><img src="/illustrations/about-checklist.webp" alt="Website launch checklist: works on phones, loads quickly, links and forms tested, easy to update" width="800" height="1000" loading="lazy" decoding="async" /></figure>
         </div>
         <div className={styles.storyCopy}><span>Our story</span><h2>Built for brands that have outgrown ordinary.</h2><p>We created BrandPixo to close the gap between beautiful creative work and practical business outcomes. That means positioning with substance, interfaces people understand, and technology that performs quietly in the background.</p><p>Our approach stays collaborative and direct. You work with the people shaping the strategy and making the work—not layers of account management.</p><Link to="/contact">Start a conversation <FiArrowUpRight /></Link></div>
       </section>

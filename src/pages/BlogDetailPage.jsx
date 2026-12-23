@@ -167,7 +167,7 @@ export default function BlogDetailPage() {
               </Link>
             ))}
             <Link to="/services">All services <FiArrowUpRight /></Link>
-            <Link to="/work">Selected work <FiArrowUpRight /></Link>
+            <Link to="/pricing">Packages and pricing <FiArrowUpRight /></Link>
             <Link to="/contact">Discuss a project <FiArrowUpRight /></Link>
           </div>
         </section>

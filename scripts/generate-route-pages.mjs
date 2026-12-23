@@ -1,5 +1,5 @@
 // GitHub Pages cannot rewrite unknown URLs to index.html, so a deep link such as /services
-// or /work/morrow-legal would be answered with a real 404 (and Google refuses to index it).
+// or /industries/healthcare would be answered with a real 404 (and Google refuses to index it).
 // After the Vite build, copy the built SPA shell to a real file for every known route so
 // each URL answers with HTTP 200:
 //   build/services.html         -> served for /services

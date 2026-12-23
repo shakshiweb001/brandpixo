@@ -53,7 +53,7 @@ export default function TestimonialsPage() {
       <section className={styles.cta}>
         <span className={styles.eyebrow}>Your story is next</span>
         <h2>Ready to be our<br /><em>next success story?</em></h2>
-        <div><Link to="/contact">Start your project <FiArrowUpRight /></Link><Link to="/work" className={styles.ghost}>See our work</Link></div>
+        <div><Link to="/contact">Start your project <FiArrowUpRight /></Link><Link to="/services" className={styles.ghost}>See our services</Link></div>
       </section>
     </main>
   );

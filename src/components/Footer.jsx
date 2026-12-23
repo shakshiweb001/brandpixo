@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { FiArrowUp, FiArrowUpRight, FiMail, FiMessageCircle } from 'react-icons/fi';
 import { servicesData } from '../data/servicesData';
+import { industryList } from '../data/industriesData';
 import styles from './Footer.module.scss';
 
 const serviceLinks = Object.keys(servicesData);
@@ -35,9 +36,14 @@ export default function Footer() {
           <ul>
             <li><Link to="/about" className="hover-target">About Us</Link></li>
             <li><Link to="/services" className="hover-target">Our Services</Link></li>
-            <li><Link to="/work" className="hover-target">Selected Work</Link></li>
             <li><Link to="/pricing" className="hover-target">Pricing</Link></li>
             <li><Link to="/blog" className="hover-target">Journal</Link></li>
+          </ul>
+          <h4 className={styles.linksSubhead}>Industries</h4>
+          <ul>
+            {industryList.map((industry) => (
+              <li key={industry.slug}><Link to={`/industries/${industry.slug}`} className="hover-target">{industry.name}</Link></li>
+            ))}
           </ul>
         </div>
 

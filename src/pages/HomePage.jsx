@@ -1,14 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { m as motion } from 'framer-motion';
-import { FiArrowUpRight, FiCode, FiCompass, FiPenTool } from 'react-icons/fi';
+import { FiArrowUpRight, FiCode, FiCompass, FiEdit3, FiLayout, FiLifeBuoy, FiMessageCircle, FiPenTool, FiSearch, FiSmartphone } from 'react-icons/fi';
 import { pricingPlans } from '../data/pricingData';
 import { industryList } from '../data/industriesData';
 import { realTestimonials } from '../data/testimonialsData';
 import styles from './HomePage.module.scss';
 import FAQ from '../components/FAQ';
 import Contact from '../components/Contact';
-import ProjectGallery from '../components/ProjectGallery';
 import HomeHero from '../components/HomeHero';
 import { servicesData } from '../data/servicesData';
 import { blogPosts } from '../data/blogPosts';
@@ -39,6 +38,16 @@ const reasons = [
   ['Working across time zones', 'We work with clients in India, the UK, the USA, Canada, Australia and the UAE, with clear updates and scheduled calls that suit your day.']
 ];
 
+// Everything here is part of the Launch package, so it is true of every website we build.
+const included = [
+  { icon: <FiLayout />, title: 'Custom-designed pages', copy: 'Each page is planned around your content and the action you want visitors to take.' },
+  { icon: <FiSmartphone />, title: 'Mobile-first build', copy: 'Pages are designed for phones first, then extended to tablets and desktops.' },
+  { icon: <FiSearch />, title: 'On-page SEO setup', copy: 'Clear headings, editable page titles and descriptions, and a sitemap for search engines.' },
+  { icon: <FiMessageCircle />, title: 'Contact form and WhatsApp', copy: 'Visitors can send an enquiry or start a WhatsApp chat from your website.' },
+  { icon: <FiEdit3 />, title: 'Rounds of revisions', copy: 'You review the design and ask for changes before anything goes live.' },
+  { icon: <FiLifeBuoy />, title: 'Launch support', copy: 'We stay close after launch while everything settles in.' }
+];
+
 const marqueeItems = Object.values(servicesData).map((service) => service.title);
 const latestPosts = blogPosts.slice(0, 3);
 
@@ -65,8 +74,8 @@ export default function HomePage() {
           <Link to="/about">Meet BrandPixo <FiArrowUpRight /></Link>
         </motion.div>
         <div className={styles.collage}>
-          <figure><img src="/projects/the-convoke-website-card.webp" alt="The Convoke community platform website designed by BrandPixo" width="1000" height="1250" loading="lazy" decoding="async" /></figure>
-          <figure><img src="/projects/specialty-pediatric-solutions-website-card.webp" alt="Specialty Pediatric Solutions website designed by BrandPixo" width="1000" height="1250" loading="lazy" decoding="async" /></figure>
+          <figure><img src="/illustrations/studio-brand.webp" alt="Illustration of a brand identity sheet with a logo, typography and colour palette" width="1000" height="900" loading="lazy" decoding="async" /></figure>
+          <figure><img src="/illustrations/studio-search.webp" alt="Illustration of a local business appearing in a map search" width="800" height="1000" loading="lazy" decoding="async" /></figure>
         </div>
       </section>
 
@@ -104,16 +113,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className={styles.projects} id="projects">
-        <div className={styles.projectsHead}>
-          <div><span>Selected projects</span><h2>Website design projects<br />for clients worldwide</h2></div>
-          <div className={styles.projectsIntro}><p>Explore selected website design and development projects across service businesses, healthcare, education and community-focused organisations.</p><Link to="/work">View all work <FiArrowUpRight /></Link></div>
+      <section className={styles.included} id="included">
+        <div className={styles.includedHead}>
+          <div><span>What you get</span><h2>What every website<br />we build includes</h2></div>
+          <div className={styles.includedIntro}><p>These basics come with every package. Larger packages add more pages, brand direction and technical SEO.</p><Link to="/pricing">Compare packages <FiArrowUpRight /></Link></div>
         </div>
-        <ProjectGallery limit={3} />
+        <ul className={styles.includedGrid}>
+          {included.map(({ icon, title, copy }) => <li key={title}>{icon}<h3>{title}</h3><p>{copy}</p></li>)}
+        </ul>
       </section>
 
       <section className={styles.industries}>
-        <div className={styles.sectionHead}><span>Industries</span><h2>Industries we design websites for</h2><Link to="/work">See our work <FiArrowUpRight /></Link></div>
+        <div className={styles.sectionHead}><span>Industries</span><h2>Industries we design websites for</h2><Link to="/contact">Discuss your project <FiArrowUpRight /></Link></div>
         <div className={styles.industryGrid}>
           {industryList.map((industry) => (
             <Link key={industry.slug} to={`/industries/${industry.slug}`}>
@@ -125,7 +136,7 @@ export default function HomePage() {
 
       {realTestimonials.length > 0 && (
         <section className={styles.reviews}>
-          <div className={styles.sectionHead}><span>Client reviews</span><h2>What clients say about working with BrandPixo</h2><Link to="/testimonials">Read all reviews <FiArrowUpRight /></Link></div>
+          <div className={styles.sectionHead}><span>Client reviews</span><h2>What clients say about working with BrandPixo</h2><Link to="/contact">Start your project <FiArrowUpRight /></Link></div>
           <div className={styles.reviewGrid}>
             {realTestimonials.slice(0, 3).map((item) => (
               <figure key={item.id}><blockquote>{item.quote}</blockquote><figcaption><strong>{item.name}</strong><small>{item.role}, {item.company}</small></figcaption></figure>

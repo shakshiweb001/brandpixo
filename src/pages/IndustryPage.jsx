@@ -4,7 +4,6 @@ import { m as motion } from 'framer-motion';
 import { FiArrowUpRight } from 'react-icons/fi';
 import { industries, industryList } from '../data/industriesData';
 import { servicesData } from '../data/servicesData';
-import { getProject, cardImage } from '../data/projectsData';
 import NotFoundPage from './NotFoundPage';
 import styles from './IndustryPage.module.scss';
 import StackedCheck from '../components/StackedCheck';
@@ -16,7 +15,6 @@ export default function IndustryPage() {
   const industry = industries[slug];
   if (!industry) return <NotFoundPage />;
 
-  const projects = industry.projectSlugs.map(getProject).filter(Boolean);
   const services = industry.serviceIds.map((id) => [id, servicesData[id]]).filter(([, service]) => service);
   const others = industryList.filter((item) => item.slug !== slug);
 
@@ -41,19 +39,22 @@ export default function IndustryPage() {
         </div>
       </section>
 
-      {projects.length > 0 && (
-        <section className={styles.work}>
-          <h2>Related {industry.name.toLowerCase()} projects</h2>
-          <div>
-            {projects.map((project) => (
-              <Link key={project.slug} to={`/work/${project.slug}`}>
-                <img src={cardImage(project)} alt={project.alt} width="1000" height="1250" loading="lazy" decoding="async" />
-                <span>{project.category}</span><strong>{project.title}</strong>
-              </Link>
+      <section className={styles.guide}>
+        <div>
+          <h2>{industry.pagesHeading}</h2>
+          <dl>
+            {industry.pages.map(([title, copy]) => (
+              <div key={title}><dt>{title}</dt><dd>{copy}</dd></div>
             ))}
-          </div>
-        </section>
-      )}
+          </dl>
+        </div>
+        <aside>
+          <h3>Problems worth fixing first</h3>
+          <ul>{industry.mistakes.map((item) => <li key={item}>{item}</li>)}</ul>
+          <p>If any of these sound familiar, send us your website and we will tell you what we would change.</p>
+          <Link to="/contact">Send your website <FiArrowUpRight /></Link>
+        </aside>
+      </section>
 
       <section className={styles.services}>
         <h2>Services that fit {industry.name.toLowerCase()}</h2>
