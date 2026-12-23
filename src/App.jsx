@@ -21,7 +21,6 @@ const WorkCategoryPage = lazy(() => import('./pages/WorkCategoryPage'));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
 const PricingPage = lazy(() => import('./pages/PricingPage'));
-const TestimonialsPage = lazy(() => import('./pages/TestimonialsPage'));
 const IndustryPage = lazy(() => import('./pages/IndustryPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
@@ -68,7 +67,6 @@ function App() {
           <Route path="/terms-and-conditions" element={<TermsPage />} />
           <Route path="/industries/:slug" element={<IndustryPage />} />
           <Route path="/pricing" element={<PricingPage />} />
-          <Route path="/testimonials" element={<TestimonialsPage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/services/:serviceId" element={<ServiceDetailPage />} />
           <Route path="*" element={<NotFoundPage />} />

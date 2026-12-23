@@ -35,10 +35,6 @@ const staticMeta = {
     title: 'Pricing | BrandPixo',
     description: 'Transparent website design and development packages from BrandPixo. Compare Launch, Growth and Signature plans and get a fixed quote.'
   },
-  '/testimonials': {
-    title: 'Client Testimonials | BrandPixo',
-    description: 'Read what clients say about working with BrandPixo on websites, branding and digital marketing projects.'
-  },
   '/blog': {
     title: 'Digital Marketing Insights | BrandPixo',
     description: 'Read BrandPixo insights on SEO, branding, conversion, website design and digital marketing strategy for growing businesses.'
@@ -137,7 +133,7 @@ const routeDetails = (pathname) => {
   }
 
   if (staticMeta[pathname]) {
-    const labels = { '/about': 'About', '/services': 'Services', '/blog': 'Blog', '/pricing': 'Pricing', '/testimonials': 'Testimonials', '/work': 'Work', '/work/websites': 'Websites', '/work/ecommerce': 'E-commerce', '/work/apps': 'Apps', '/contact': 'Contact', '/privacy-policy': 'Privacy Policy', '/terms-and-conditions': 'Terms and Conditions' };
+    const labels = { '/about': 'About', '/services': 'Services', '/blog': 'Blog', '/pricing': 'Pricing', '/work': 'Work', '/work/websites': 'Websites', '/work/ecommerce': 'E-commerce', '/work/apps': 'Apps', '/contact': 'Contact', '/privacy-policy': 'Privacy Policy', '/terms-and-conditions': 'Terms and Conditions' };
     return {
       ...staticMeta[pathname],
       image: SHARE_IMAGE,
