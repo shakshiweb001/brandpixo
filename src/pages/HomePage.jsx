@@ -9,6 +9,7 @@ import styles from './HomePage.module.scss';
 import FAQ from '../components/FAQ';
 import Contact from '../components/Contact';
 import HomeHero from '../components/HomeHero';
+import Photo from '../components/Photo';
 import { servicesData } from '../data/servicesData';
 import { blogPosts } from '../data/blogPosts';
 import StackedCheck from '../components/StackedCheck';
@@ -74,8 +75,8 @@ export default function HomePage() {
           <Link to="/about">Meet BrandPixo <FiArrowUpRight /></Link>
         </motion.div>
         <div className={styles.collage}>
-          <figure><img src="/illustrations/studio-brand.webp" alt="Illustration of a brand identity sheet with a logo, typography and colour palette" width="1000" height="900" loading="lazy" decoding="async" /></figure>
-          <figure><img src="/illustrations/studio-search.webp" alt="Illustration of a local business appearing in a map search" width="800" height="1000" loading="lazy" decoding="async" /></figure>
+          <figure><Photo name="studioDesk" width={1200} height={1080} sizes="(max-width: 1024px) min(82vw, 560px), 42vw" /></figure>
+          <figure><Photo name="studioColours" width={640} height={800} sizes="(max-width: 1024px) min(42vw, 280px), 22vw" /></figure>
         </div>
       </section>
 
@@ -169,7 +170,7 @@ export default function HomePage() {
         <div className={styles.journalGrid}>
           {latestPosts.map((post) => (
             <Link key={post.slug} to={`/blog/${post.slug}`} className={styles.journalCard}>
-              <img src={post.image} alt={post.imageAlt} loading="lazy" />
+              <img src={post.image} alt={post.imageAlt} width="1376" height="768" loading="lazy" />
               <div>
                 <span>{post.category} · {post.readTime}</span>
                 <h3>{post.title}</h3>

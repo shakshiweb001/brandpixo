@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { m as motion, AnimatePresence } from 'framer-motion';
 import { FiChevronDown } from 'react-icons/fi';
 import styles from './FAQ.module.scss';
 import { homeFaqs } from '../data/homeFaqs';
@@ -28,20 +27,9 @@ export default function FAQ() {
                 <span>0{idx + 1}</span><h3>{faq.q}</h3>
                 <FiChevronDown className={`${styles.icon} ${isOpen ? styles.active : ''}`} />
               </button>
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: 'easeInOut' }}
-                    className={styles.answer}
-                    id={`faq-answer-${idx}`}
-                  >
-                    <p style={{ paddingBottom: '1.5rem' }}>{faq.a}</p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              <div className={`${styles.answerWrap} ${isOpen ? styles.answerOpen : ''}`} id={`faq-answer-${idx}`} aria-hidden={!isOpen}>
+                <div className={styles.answer}><p>{faq.a}</p></div>
+              </div>
             </div>
           );
         })}

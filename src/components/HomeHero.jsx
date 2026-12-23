@@ -2,10 +2,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { m as motion, useReducedMotion } from 'framer-motion';
 import { FiArrowDown, FiArrowUpRight } from 'react-icons/fi';
+import Photo from './Photo';
 import styles from './HomeHero.module.scss';
 
 const ease = [0.16, 1, 0.3, 1];
-const photo = (width) => `https://images.unsplash.com/photo-1758876203026-99a024dc43b9?auto=format&fit=crop&w=${width}&h=${Math.round(width * 1.12)}&q=78`;
 
 export default function HomeHero() {
   const reduceMotion = useReducedMotion();
@@ -43,17 +43,7 @@ export default function HomeHero() {
         >
           <div className={styles.backing} aria-hidden="true" />
           <figure className={styles.photo}>
-            {/* Photo by Vitaly Gariev on Unsplash (free licence) */}
-            <img
-              src={photo(1000)}
-              srcSet={[480, 720, 1000, 1400].map((width) => `${photo(width)} ${width}w`).join(', ')}
-              sizes="(max-width: 1024px) min(92vw, 610px), 40vw"
-              alt="Two people planning a website together at a laptop, with project notes on the wall behind them"
-              width="1000"
-              height="1120"
-              fetchPriority="high"
-              decoding="async"
-            />
+            <Photo name="hero" width={1400} height={1568} sizes="(max-width: 1024px) min(92vw, 610px), 40vw" priority />
           </figure>
         </motion.div>
       </div>

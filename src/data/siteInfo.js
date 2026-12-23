@@ -6,6 +6,12 @@ export const siteInfo = {
   address: { street: '', locality: '', region: '', postalCode: '', country: 'India' },
 };
 
+// Public BrandPixo profiles. Listed in the structured data; Instagram is also linked in the footer.
+// Add LinkedIn and Facebook here once their exact page links are confirmed.
+export const socialProfiles = {
+  instagram: 'https://www.instagram.com/brandpixo/',
+};
+
 // "City, State, India" with whatever is known.
 export const locationLabel = () => {
   const { locality, region, country } = siteInfo.address;

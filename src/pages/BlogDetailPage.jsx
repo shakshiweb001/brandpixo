@@ -114,7 +114,7 @@ export default function BlogDetailPage() {
             <div className={styles.relatedList}>
               {relatedRail.map((item, index) => (
                 <Link key={item.slug} to={`/blog/${item.slug}`} className={styles.relatedCard}>
-                  <img src={item.image} alt={item.imageAlt} loading="lazy" />
+                  <img src={item.image} alt={item.imageAlt} width="1376" height="768" loading="lazy" />
                   <div>
                     <span>0{index + 1} / {item.category}</span>
                     <h3>{item.title}</h3>
@@ -149,8 +149,8 @@ export default function BlogDetailPage() {
               <>
                 <blockquote>{post.pullQuote}</blockquote>
                 {relatedPosts.length > 0 && <div className={styles.photoPair}>
-                  <figure><span>Related perspective</span><img src={imageOne} alt={relatedPosts[0]?.imageAlt || post.imageAlt} loading="lazy" /><figcaption>{relatedPosts[0]?.title || post.title}</figcaption></figure>
-                  <figure><span>Another angle</span><img src={imageTwo} alt={relatedPosts[1]?.imageAlt || post.imageAlt} loading="lazy" /><figcaption>{relatedPosts[1]?.title || post.title}</figcaption></figure>
+                  <figure><span>Related perspective</span><img src={imageOne} alt={relatedPosts[0]?.imageAlt || post.imageAlt} width="1376" height="768" loading="lazy" /><figcaption>{relatedPosts[0]?.title || post.title}</figcaption></figure>
+                  <figure><span>Another angle</span><img src={imageTwo} alt={relatedPosts[1]?.imageAlt || post.imageAlt} width="1376" height="768" loading="lazy" /><figcaption>{relatedPosts[1]?.title || post.title}</figcaption></figure>
                 </div>}
               </>
             )}

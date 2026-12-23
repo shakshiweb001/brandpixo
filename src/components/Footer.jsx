@@ -1,9 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { FiArrowUp, FiArrowUpRight, FiMail, FiMessageCircle } from 'react-icons/fi';
+import { FiArrowUp, FiArrowUpRight, FiInstagram, FiMail, FiMessageCircle } from 'react-icons/fi';
 import { servicesData } from '../data/servicesData';
 import { industryList } from '../data/industriesData';
+import { socialProfiles } from '../data/siteInfo';
 import styles from './Footer.module.scss';
+
+const INSTAGRAM = socialProfiles.instagram;
 
 const serviceLinks = Object.keys(servicesData);
 
@@ -61,6 +64,7 @@ export default function Footer() {
           <ul className={styles.contactList}>
             <li><a href="mailto:hello@brandpixo.com" className="hover-target"><FiMail /> hello@brandpixo.com</a></li>
             <li><a href="https://wa.me/917807910801" target="_blank" rel="noreferrer" className="hover-target"><FiMessageCircle /> +91 78079 10801</a></li>
+            <li><a href={INSTAGRAM} target="_blank" rel="noreferrer" className="hover-target"><FiInstagram /> @brandpixo</a></li>
             <li><Link to="/contact" className="hover-target"><FiArrowUpRight /> Get a Quote</Link></li>
           </ul>
           <a href="https://wa.me/917807910801" target="_blank" rel="noreferrer" className={`${styles.qrCard} hover-target`}>

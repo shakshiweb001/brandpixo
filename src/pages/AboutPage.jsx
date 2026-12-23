@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { m as motion } from 'framer-motion';
 import { FiArrowUpRight, FiAward, FiFeather, FiLayers, FiTarget } from 'react-icons/fi';
+import Photo from '../components/Photo';
 import styles from './AboutPage.module.scss';
 
 const fadeUp = { hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0, transition: { duration: .7, ease: [0.16, 1, 0.3, 1] } } };
@@ -19,15 +20,15 @@ export default function AboutPage() {
         <div className={styles.breadcrumbs}><Link to="/">Home</Link><span>/</span><strong>About us</strong></div>
         <motion.div initial="hidden" animate="visible" variants={fadeUp}>
           <span>Independent digital studio</span>
-          <h1>A digital agency.<br /><mark>Serious about impact.</mark></h1>
+          <h1>A web design and branding studio.<br /><mark>Serious about impact.</mark></h1>
         </motion.div>
         <div className={styles.heroBottom}><p>BrandPixo brings strategy, design, development, and growth thinking together for brands ready to show up with greater clarity.</p><div className={styles.iconStack} aria-hidden="true"><span><FiTarget /></span><span><FiLayers /></span><span><FiFeather /></span></div></div>
       </section>
 
       <section className={styles.story}>
         <div className={styles.photoCollage}>
-          <figure><img src="/illustrations/about-process.webp" alt="The four BrandPixo project stages: discover, define, design and deliver" width="1000" height="900" loading="lazy" decoding="async" /></figure>
-          <figure><img src="/illustrations/about-checklist.webp" alt="Website launch checklist: works on phones, loads quickly, links and forms tested, easy to update" width="800" height="1000" loading="lazy" decoding="async" /></figure>
+          <figure><Photo name="aboutPlanning" width={1200} height={1080} sizes="(max-width: 1024px) min(82vw, 560px), 45vw" /></figure>
+          <figure><Photo name="aboutNotes" width={640} height={800} sizes="(max-width: 1024px) min(42vw, 280px), 23vw" /></figure>
         </div>
         <div className={styles.storyCopy}><span>Our story</span><h2>Built for brands that have outgrown ordinary.</h2><p>We created BrandPixo to close the gap between beautiful creative work and practical business outcomes. That means positioning with substance, interfaces people understand, and technology that performs quietly in the background.</p><p>Our approach stays collaborative and direct. You work with the people shaping the strategy and making the work—not layers of account management.</p><Link to="/contact">Start a conversation <FiArrowUpRight /></Link></div>
       </section>

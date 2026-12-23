@@ -4,7 +4,8 @@ import { useLocation } from 'react-router-dom';
 import { servicesData } from '../data/servicesData';
 import { blogPosts, getBlogPost } from '../data/blogPosts';
 import { homeFaqs } from '../data/homeFaqs';
-import { siteInfo } from '../data/siteInfo';
+import { siteInfo, socialProfiles } from '../data/siteInfo';
+import { photos, photoUrl } from '../data/photos';
 import { industries } from '../data/industriesData';
 
 const SITE_NAME = 'BrandPixo';
@@ -23,24 +24,24 @@ const staticMeta = {
     description: 'BrandPixo creates strategic websites, WordPress builds and brand identities for growing businesses in India and worldwide. Discuss your project.'
   },
   '/about': {
-    title: 'About BrandPixo | Digital Marketing Agency',
-    description: 'Meet BrandPixo, a digital agency combining brand strategy, web design, SEO and performance marketing to help ambitious businesses grow.'
+    title: 'About BrandPixo | Web Design & Branding Studio',
+    description: 'Meet BrandPixo, a web design and branding studio combining strategy, design, development and SEO to help ambitious businesses grow.'
   },
   '/services': {
-    title: 'Digital Marketing Services | BrandPixo',
-    description: 'Explore BrandPixo services: SEO, social media marketing, performance campaigns, branding, UI/UX and custom website development.'
+    title: 'Web Design, Branding & SEO Services | BrandPixo',
+    description: 'Explore BrandPixo services: custom websites, WordPress, Shopify, UI/UX, branding, SEO, social media and performance marketing.'
   },
   '/pricing': {
-    title: 'Pricing | BrandPixo',
+    title: 'Website Design Packages & Prices in India | BrandPixo',
     description: 'Transparent website design and development packages from BrandPixo. Compare Launch, Growth and Signature plans and get a fixed quote.'
   },
   '/blog': {
-    title: 'Digital Marketing Insights | BrandPixo',
+    title: 'Web Design & SEO Blog | BrandPixo',
     description: 'Read BrandPixo insights on SEO, branding, conversion, website design and digital marketing strategy for growing businesses.'
   },
   '/contact': {
-    title: 'Contact BrandPixo | Digital Marketing Agency',
-    description: 'Contact BrandPixo for SEO, social media marketing, branding, web design and performance campaigns. Start your project on WhatsApp.'
+    title: 'Contact BrandPixo | Get a Website Quote',
+    description: 'Tell BrandPixo about your website, branding or SEO project. Send an enquiry or message us on WhatsApp and we will suggest the next step.'
   },
   '/privacy-policy': {
     title: 'Privacy Policy | BrandPixo',
@@ -75,7 +76,7 @@ const routeDetails = (pathname) => {
     if (service) return {
       title: service.metaTitle || titleWithBrand(`${service.title} Services`),
       description: service.metaDescription || truncate(`${service.tagline} BrandPixo provides professional ${service.title.toLowerCase()} for ambitious businesses across India.`, 155),
-      image: service.heroImage,
+      image: photoUrl(photos[pathname.slice('/services/'.length)].id, 1200, 630),
       type: 'website',
       service,
       breadcrumbs: [['Home', '/'], ['Services', '/services'], [service.title, pathname]]
@@ -160,6 +161,7 @@ export default function SEO() {
     url: SITE_URL,
     logo: { '@type': 'ImageObject', url: LOGO, width: 1600, height: 1600 },
     image: SHARE_IMAGE,
+    sameAs: Object.values(socialProfiles),
     email: EMAIL,
     telephone: PHONE,
     contactPoint: [{

@@ -18,7 +18,7 @@ export default function BlogPage() {
 
         <div className={styles.heroTitle}>
           <span className={styles.eyebrow}>BrandPixo Journal</span>
-          <h1>Digital marketing insights.<br /><mark>Sharper brands.</mark></h1>
+          <h1>Web design and SEO advice.<br /><mark>Sharper brands.</mark></h1>
         </div>
 
         {blogPosts[0] && (

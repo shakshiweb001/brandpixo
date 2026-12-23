@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { m as motion, AnimatePresence } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import {
   FiArrowRight,
   FiArrowUpRight,
@@ -14,6 +14,7 @@ import { blogPosts } from '../data/blogPosts';
 import { relatedServices, serviceReading } from '../data/internalLinks';
 import { servicesData } from '../data/servicesData';
 import styles from './ServiceDetailPage.module.scss';
+import Photo from '../components/Photo';
 import StackedCheck from '../components/StackedCheck';
 
 const fadeUp = {
@@ -72,7 +73,7 @@ export default function ServiceDetailPage() {
             <Link to="/">Home</Link><span>/</span><Link to="/services">Services</Link><span>/</span><strong>{service.title}</strong>
           </nav>
           <span className={styles.kicker}>{service.category}</span>
-          <h1>{service.title} <em>Services</em></h1>
+          <h1>{service.heading || <>{service.title} <em>Services</em></>}</h1>
           <p className={styles.lead}>{service.tagline}</p>
           <div className={styles.bannerActions}>
             <Link to="/contact" className={styles.bannerPrimary}>Start a project <FiArrowUpRight /></Link>
@@ -87,7 +88,7 @@ export default function ServiceDetailPage() {
       <section className={styles.detailLayout}>
         <div className={styles.mainColumn}>
           <motion.div className={styles.heroMedia} initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75 }}>
-            <img src={service.heroImage} alt={`Illustration for ${service.title} services by BrandPixo`} width="1600" height="960" fetchPriority="high" />
+            <Photo name={serviceId} width={1600} height={960} sizes="(max-width: 1100px) 94vw, 900px" priority />
             <span>{service.category}</span>
           </motion.div>
 
@@ -218,7 +219,7 @@ export default function ServiceDetailPage() {
               <div className={styles.relatedList}>
                 {pairedServices.map(([id, reason]) => (
                   <Link key={id} to={`/services/${id}`} className={`${styles.relatedItem} hover-target`}>
-                    <img src={servicesData[id].heroImage} alt="" width="1600" height="960" loading="lazy" decoding="async" />
+                    <Photo name={id} width={400} height={240} sizes="132px" alt="" />
                     <div><strong>{servicesData[id].title}</strong><small>{reason}</small></div>
                   </Link>
                 ))}
@@ -242,13 +243,9 @@ export default function ServiceDetailPage() {
                 <button onClick={() => setOpenFaq(isOpen ? null : index)} aria-expanded={isOpen} aria-label={`${isOpen ? 'Close' : 'Open'} answer: ${faq.q}`}>
                   <span>{faq.q}</span><FiChevronDown />
                 </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }}>
-                      <p>{faq.a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <div className={styles.faqAnswer} aria-hidden={!isOpen}>
+                  <div><p>{faq.a}</p></div>
+                </div>
               </div>
             );
           })}

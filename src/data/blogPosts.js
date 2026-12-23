@@ -211,7 +211,7 @@ export const blogPosts = [
   {
     slug: 'is-your-business-invisible-on-chatgpt',
     title: 'Is Your Business Invisible on ChatGPT? A 5-Minute Test',
-    metaTitle: 'Is Your Business Invisible on ChatGPT? 5-Minute Test | BrandPixo',
+    metaTitle: 'Is Your Business Invisible on ChatGPT? | BrandPixo',
     metaDescription: 'Customers now ask ChatGPT and Google AI which business to choose. Use this free 5-minute test to check if AI recommends you, and what to fix if it does not.',
     focusKeyword: 'is my business on ChatGPT',
     category: 'AI Search',
@@ -425,7 +425,7 @@ export const blogPosts = [
       {
         title: 'Where a Small Business Should Start',
         paragraphs: [
-          'You do not have to build everything at once. Start with clarity about who you serve and what makes you different, then build the elements in a sensible order and apply them first where customers see you most. When you are ready to bring in a designer, [these ten questions](/blog/how-to-choose-a-web-design-agency) help you compare agencies.'
+          'You do not have to build everything at once. Start with clarity about who you serve and what makes you different, then build the elements in a sensible order and apply them first where customers see you most. When you are ready to bring in a designer, [these ten questions](/blog/how-to-choose-a-web-design-agency) help you compare agencies, and our [brand identity design](/services/brand-identity) page shows what a full project includes.'
         ],
         list: [
           'Clarify your positioning: who you help, what you offer and why you are different.',
@@ -893,7 +893,7 @@ export const blogPosts = [
       {
         title: 'Final Thoughts',
         paragraphs: [
-          'Local SEO for small businesses is less about tricks and more about being accurate, visible, and trustworthy wherever nearby customers look. A complete Google Business Profile, consistent details, real reviews, useful location content, and a fast mobile website cover most of what matters.',
+          'Local SEO for small businesses is less about tricks and more about being accurate, visible, and trustworthy wherever nearby customers look. A complete Google Business Profile, consistent details, real reviews, useful location content, and a fast mobile website cover most of what matters. If you would like help with it, see our [SEO services for small businesses](/services/seo).',
           'Start with the basics, measure calls, direction requests, and enquiries rather than rankings alone, and improve one area at a time. Consistent effort compounds, and the businesses that keep their local presence current are the ones customers find first.'
         ],
         links: [
@@ -919,7 +919,7 @@ export const blogPosts = [
   {
     slug: 'seo-friendly-blog-for-today',
     title: 'How to Write an SEO-Friendly Blog Post That Performs Today',
-    metaTitle: 'How to Write an SEO-Friendly Blog Post That Performs Today | BrandPixo',
+    metaTitle: 'How to Write an SEO-Friendly Blog Post | BrandPixo',
     metaDescription: 'Learn how to create an SEO-friendly blog post that ranks better, reads clearly, and supports leads with search intent, structure, and internal linking.',
     focusKeyword: 'SEO-friendly blog post',
     category: 'Content Strategy',
@@ -977,7 +977,7 @@ export const blogPosts = [
         title: 'Add Internal Links That Actually Help',
         paragraphs: [
           'Internal links connect a blog post to the rest of your website. They help readers continue their journey and help search engines understand which pages are related.',
-          'Choose links that genuinely extend the topic. For example, a post about content strategy could point to website design, SEO services, or a related comparison article. The link should make sense inside the sentence, not feel forced into the page.',
+          'Choose links that genuinely extend the topic. For example, a post about content strategy could point to website design, [SEO services](/services/seo), or a related comparison article. The link should make sense inside the sentence, not feel forced into the page.',
           'Strong internal linking also spreads authority to important service pages, which is useful when a blog post attracts the first visit and a service page needs to turn that visit into an enquiry. For businesses that serve a specific area, pair your articles with [local SEO](/blog/local-seo-for-small-businesses) pages so nearby searchers find you too.'
         ],
         links: [
@@ -1147,7 +1147,7 @@ export const blogPosts = [
         title: 'Final Thoughts',
         paragraphs: [
           'A successful redesign does not choose between a stronger brand and stable organic performance. It uses evidence from the current website, protects proven assets, and improves the experience through controlled changes.',
-          'Start with a complete inventory, preserve valuable content, map every necessary redirect, build SEO into the templates, and monitor the release against a clear baseline. That discipline turns a risky migration into a durable platform for growth.'
+          'Start with a complete inventory, preserve valuable content, map every necessary redirect, build SEO into the templates, and monitor the release against a clear baseline. That discipline turns a risky migration into a durable platform for growth. If you want one team to plan the redesign, build and move, see our [custom website development](/services/custom-website) service.'
         ],
         links: [
           { label: 'Custom Website Development', to: '/services/custom-website' },
@@ -1173,7 +1173,7 @@ export const blogPosts = [
   {
     slug: 'website-design-vs-seo',
     title: 'Website Design vs SEO: Why Your Business Needs Both to Succeed',
-    metaTitle: 'Website Design vs SEO: Why Your Business Needs Both to Grow Online | BrandPixo',
+    metaTitle: 'Website Design vs SEO: Why You Need Both | BrandPixo',
     metaDescription: 'Discover the difference between website design and SEO, why they work best together, and how combining both can improve rankings, traffic, and conversions for your business.',
     focusKeyword: 'Website Design vs SEO',
     category: 'Web Design & SEO',
@@ -1272,7 +1272,7 @@ export const blogPosts = [
   {
     slug: 'custom-website-vs-website-builder',
     title: 'Custom Website vs Website Builder: Which Is the Better Choice for Your Business?',
-    metaTitle: 'Custom Website vs Website Builder: Which Is Better for Your Business? | BrandPixo',
+    metaTitle: 'Custom Website vs Website Builder | BrandPixo',
     metaDescription: 'Confused between a custom website and a website builder? Discover the pros, cons, costs, SEO impact, and which option is best for your business in 2026.',
     focusKeyword: 'Custom Website vs Website Builder',
     category: 'Website Strategy',
@@ -1359,7 +1359,7 @@ export const blogPosts = [
       {
         title: 'Why Businesses Choose BrandPixo',
         paragraphs: [
-          'BrandPixo builds custom websites that combine considered design with technical SEO best practices. Every website is optimized for speed, responsiveness, user experience, and search visibility.',
+          'BrandPixo builds [custom websites](/services/custom-website) that combine considered design with technical SEO best practices. Every website is optimized for speed, responsiveness, user experience, and search visibility.',
           'Whether you are starting a new business or redesigning an existing website, our focus is creating an experience that looks professional, generates leads, and supports long-term growth.'
         ],
         links: [
@@ -1402,7 +1402,7 @@ export const blogPosts = [
   {
     slug: 'wordpress-vs-shopify',
     title: 'WordPress vs Shopify: Which Platform Is Better for Your Business in 2026?',
-    metaTitle: 'WordPress vs Shopify: Which Platform Should You Choose in 2026? | BrandPixo',
+    metaTitle: 'WordPress vs Shopify: Which to Choose | BrandPixo',
     metaDescription: 'Compare WordPress vs Shopify based on SEO, pricing, customization, ease of use, security, and scalability. Find the best platform for your business.',
     focusKeyword: 'WordPress vs Shopify',
     category: 'Platform Comparison',
@@ -1505,7 +1505,7 @@ export const blogPosts = [
       {
         title: 'Why Choose BrandPixo?',
         paragraphs: [
-          'BrandPixo helps businesses choose platforms around their real objectives rather than current trends. Whether the answer is a high-performance WordPress website or a professionally designed Shopify store, we focus on [speed](/blog/core-web-vitals-for-small-business-websites), usability, SEO, and long-term growth.',
+          'BrandPixo helps businesses choose platforms around their real objectives rather than current trends. Whether the answer is a high-performance [WordPress website](/services/wordpress) or a professionally designed [Shopify store](/services/shopify), we focus on [speed](/blog/core-web-vitals-for-small-business-websites), usability, SEO, and long-term growth.',
           'Our team brings strategy, design, development, and optimization together so the selected platform becomes a business asset rather than a technical limitation.'
         ],
         links: [

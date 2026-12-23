@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { FiArrowRight, FiCheckCircle, FiMail, FiX } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import styles from './Navigation.module.scss';
+import { industryList } from '../data/industriesData';
 import { submitEnquiry } from '../utils/submitEnquiry';
 import logo from '../assets/brandpixo-logo-nav.webp';
 
@@ -32,7 +33,8 @@ function MegaMenu({ openMega, scheduleMegaClose }) {
         { name: 'Social Media Marketing', id: 'social-media' },
         { name: 'Performance Marketing', id: 'performance-marketing' }
       ]
-    }
+    },
+    { title: 'Industries', items: industryList.map(({ name, slug }) => ({ name, id: slug, path: `/industries/${slug}` })) }
   ];
 
   return (
@@ -53,7 +55,7 @@ function MegaMenu({ openMega, scheduleMegaClose }) {
               {cat.items.map((item) => (
                 <li key={item.id}>
                   <Link 
-                    to={`/services/${item.id}`} 
+                    to={item.path || `/services/${item.id}`} 
                     className={`${styles.megaItem} hover-target`}
                     onClick={scheduleMegaClose}
                   >

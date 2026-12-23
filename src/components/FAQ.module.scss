@@ -79,9 +79,28 @@
   }
 }
 
+// Answers stay in the page when closed, so search engines can read them.
+.answerWrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.3s ease, visibility 0.3s ease;
+
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+
+.answerOpen {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
 .answer {
+  min-height: 0;
   padding: 0 4.25rem;
   overflow: hidden;
+
+  p { padding-bottom: 1.5rem; }
+
   font-size: 1rem;
   color: $muted;
   line-height: 1.6;
