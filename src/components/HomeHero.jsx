@@ -1,16 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { m as motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { m as motion, useReducedMotion } from 'framer-motion';
 import { FiArrowDown, FiArrowUpRight } from 'react-icons/fi';
 import styles from './HomeHero.module.scss';
 
 const ease = [0.16, 1, 0.3, 1];
+const photo = (width) => `https://images.unsplash.com/photo-1758876203026-99a024dc43b9?auto=format&fit=crop&w=${width}&h=${Math.round(width * 1.12)}&q=78`;
 
 export default function HomeHero() {
   const reduceMotion = useReducedMotion();
-  const { scrollY } = useScroll();
-  const driftUp = useTransform(scrollY, [0, 700], [0, reduceMotion ? 0 : -48]);
-  const driftDown = useTransform(scrollY, [0, 700], [0, reduceMotion ? 0 : 36]);
 
   const reveal = (delay = 0) => ({
     // Content is never hidden (opacity stays 1) so text and images can paint immediately.
@@ -43,39 +41,20 @@ export default function HomeHero() {
           animate={{ scale: 1 }}
           transition={{ duration: 1, ease, delay: 0.2 }}
         >
-          <div className={styles.glow} aria-hidden="true" />
-
-          <figure className={styles.browser}>
-            <div className={styles.browserBar} aria-hidden="true"><i /><i /><i /><span>Your website</span></div>
+          <div className={styles.backing} aria-hidden="true" />
+          <figure className={styles.photo}>
+            {/* Photo by Vitaly Gariev on Unsplash (free licence) */}
             <img
-              src="/illustrations/hero-page.webp"
-              alt="Example website page with a clear headline, one main button, services and customer reviews"
+              src={photo(1000)}
+              srcSet={[480, 720, 1000, 1400].map((width) => `${photo(width)} ${width}w`).join(', ')}
+              sizes="(max-width: 1024px) min(92vw, 610px), 40vw"
+              alt="Two people planning a website together at a laptop, with project notes on the wall behind them"
               width="1000"
-              height="1250"
+              height="1120"
               fetchPriority="high"
               decoding="async"
             />
           </figure>
-
-          <motion.figure className={styles.appCard} style={{ y: driftUp }}>
-            <img
-              src="/illustrations/hero-enquiry.webp"
-              alt="Example website enquiry form with name, phone and project fields"
-              width="800"
-              height="600"
-              decoding="async"
-            />
-          </motion.figure>
-
-          <motion.figure className={styles.clientCard} style={{ y: driftDown }}>
-            <img
-              src="/illustrations/hero-mobile.webp"
-              alt="Example mobile page with large text and a message button"
-              width="600"
-              height="800"
-              decoding="async"
-            />
-          </motion.figure>
         </motion.div>
       </div>
 
