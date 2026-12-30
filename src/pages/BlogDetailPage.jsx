@@ -1,210 +1,233 @@
-import React, { useEffect } from 'react';
-import { renderRich } from '../utils/richText';
+import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { m as motion, useScroll, useSpring } from 'framer-motion';
-import { FiArrowLeft, FiArrowRight, FiArrowUpRight, FiClock, FiMonitor, FiSearch, FiTrendingUp } from 'react-icons/fi';
+import Comments from '../components/Comments';
+import Contents from '../components/Contents';
+import Cta from '../components/Cta';
+import PostCard from '../components/PostCard';
+import SoftPic from '../components/SoftPic';
+import { Arrow } from '../components/Icons';
+import Title, { Eyebrow, Reveal } from '../components/Title';
 import { blogPosts, getBlogPost } from '../data/blogPosts';
-import { servicesData } from '../data/servicesData';
-import BlogComments from '../components/BlogComments';
-import styles from './BlogDetailPage.module.scss';
+import { articleServices } from '../data/internalLinks';
+import { services } from '../data/site';
+import { pad } from '../lib/frames';
+import { accentTitle, author, sized } from '../lib/posts';
+import { renderRich } from '../utils/richText';
+import NotFoundPage from './NotFoundPage';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } }
-};
-
-const renderTable = (table) => (
-  <div className={styles.tableWrap}><table><thead><tr>{table.headers.map((header) => <th key={header}>{header}</th>)}</tr></thead><tbody>{table.rows.map((row) => <tr key={row[0]}>{row.map((cell) => <td key={cell}>{cell}</td>)}</tr>)}</tbody></table></div>
+const List = ({ items }) => (
+  <ul className="art-list">
+    {items.map((item) => (
+      <li key={item}>{renderRich(item)}</li>
+    ))}
+  </ul>
+);
+const Table = ({ table: { headers, rows } }) => (
+  <div className="art-table" role="region" aria-label={headers.join(', ')} tabIndex={0}>
+    <table>
+      <thead>
+        <tr>
+          {headers.map((cell) => (
+            <th key={cell} scope="col">
+              {cell}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row, r) => (
+          <tr key={r}>
+            {row.map((cell, c) => (
+              <td key={c}>{renderRich(cell)}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
 );
 
-// Sections can use `blocks` when text, sub-headings, photos, tables and steps need a set order.
-const renderBlock = (block, index) => {
-  if (block.heading) return <h3 key={index} className={styles.subHeading}>{block.heading}</h3>;
-  if (block.text) return <p key={index}>{renderRich(block.text, styles.textLink)}</p>;
-  if (block.image) return <figure key={index} className={styles.sectionPhoto}><img src={block.image.src} alt={block.image.alt} width="1200" height="800" loading="lazy" decoding="async" /></figure>;
-  if (block.table) return <React.Fragment key={index}>{renderTable(block.table)}</React.Fragment>;
-  if (block.list) return <ul key={index} className={styles.articleList}>{block.list.map((item) => <li key={item}>{renderRich(item, styles.textLink)}</li>)}</ul>;
-  if (block.steps) return <ol key={index} className={styles.stepList}>{block.steps.map((step) => <li key={step.title}><strong>{step.title}</strong> {renderRich(step.text, styles.textLink)}</li>)}</ol>;
+// Sections use `blocks` when text, sub-headings, photos, tables and steps need a set order.
+function Block({ block }) {
+  if (block.heading) return <h3>{block.heading}</h3>;
+  if (block.text) return <p>{renderRich(block.text)}</p>;
+  if (block.image)
+    return (
+      <SoftPic
+        as="figure"
+        src={sized(block.image.src, 1320)}
+        alt={block.image.alt}
+        width="1200"
+        height="800"
+        loading="lazy"
+      />
+    );
+  if (block.table) return <Table table={block.table} />;
+  if (block.list) return <List items={block.list} />;
+  if (block.steps)
+    return (
+      <ol className="art-steps">
+        {block.steps.map((step) => (
+          <li key={step.title}>
+            <b>{step.title}</b> {renderRich(step.text)}
+          </li>
+        ))}
+      </ol>
+    );
   return null;
-};
+}
+
+function Section({ section, no }) {
+  return (
+    <section>
+      <h2 id={`section-${no}`} tabIndex={-1}>
+        <i aria-hidden="true">{pad(no, 2)}</i>
+        {section.title}
+      </h2>
+      {section.paragraphs?.map((text) => (
+        <p key={text}>{renderRich(text)}</p>
+      ))}
+      {section.blocks?.map((block, i) => (
+        <Block key={i} block={block} />
+      ))}
+      {section.table && <Table table={section.table} />}
+      {section.list && <List items={section.list} />}
+      {section.faqs?.map(({ q, a }) => (
+        <div key={q}>
+          <h3>{q}</h3>
+          <p>{a}</p>
+        </div>
+      ))}
+      {section.closing && <p>{renderRich(section.closing)}</p>}
+      {section.link && (
+        <p className="art-links">
+          <Link to={section.link.to}>
+            {section.link.label} <Arrow size={14} />
+          </Link>
+        </p>
+      )}
+      {section.links && (
+        <p className="art-links">
+          {section.links.map(({ to, label }) => (
+            <Link key={to} to={to}>
+              {label} <Arrow size={14} />
+            </Link>
+          ))}
+        </p>
+      )}
+    </section>
+  );
+}
+
+// Three articles to read next: the related ones first, then the newest.
+const readNext = (post) =>
+  [...new Set([...post.related.map(getBlogPost), ...blogPosts])].filter((other) => other && other !== post).slice(0, 3);
 
 export default function BlogDetailPage() {
-  const { slug } = useParams();
-  const post = getBlogPost(slug);
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 28, restDelta: 0.001 });
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [slug]);
-
-  if (!post) {
-    return (
-      <main className={styles.page}>
-        <div className={styles.notFound}>
-          <h1>Article not found.</h1>
-          <Link to="/blog">Back to journal</Link>
-        </div>
-      </main>
-    );
-  }
-
-  const currentIndex = blogPosts.findIndex((item) => item.slug === post.slug);
-  const previousPost = blogPosts.length > 1 ? blogPosts[(currentIndex - 1 + blogPosts.length) % blogPosts.length] : null;
-  const nextPost = blogPosts.length > 1 ? blogPosts[(currentIndex + 1) % blogPosts.length] : null;
-  const relatedPosts = post.related
-    .map((relatedSlug) => blogPosts.find((item) => item.slug === relatedSlug))
-    .filter(Boolean);
-  const imageOne = relatedPosts[0]?.image || post.image;
-  const imageTwo = relatedPosts[1]?.image || post.image;
-  const relatedRail = relatedPosts.length
-    ? relatedPosts.slice(0, 4)
-    : blogPosts.filter((item) => item.slug !== post.slug).slice(0, 4);
-
-  // Match each guide to the most relevant commercial service pages.
-  const articleServiceMap = {
-    'chatgpt-ads-in-india': ['performance-marketing', 'landing-page', 'seo'],
-    'is-your-business-invisible-on-chatgpt': ['seo', 'custom-website', 'social-media'],
-    'what-is-a-brand-identity': ['brand-identity', 'graphic-design', 'ui-ux'],
-    'how-to-choose-a-web-design-agency': ['custom-website', 'wordpress', 'ui-ux'],
-    'core-web-vitals-for-small-business-websites': ['custom-website', 'wordpress', 'seo'],
-    'local-seo-for-small-businesses': ['seo', 'performance-marketing', 'custom-website'],
-    'seo-friendly-blog-for-today': ['seo', 'custom-website', 'social-media'],
-    'website-redesign-without-losing-seo': ['custom-website', 'wordpress', 'seo'],
-    'website-design-vs-seo': ['custom-website', 'ui-ux', 'seo'],
-    'custom-website-vs-website-builder': ['custom-website', 'wordpress', 'ui-ux'],
-    'wordpress-vs-shopify': ['wordpress', 'shopify', 'custom-website']
-  };
-  const relevantServices = (articleServiceMap[post.slug] || ['custom-website', 'wordpress', 'seo'])
-    .map((id) => ({ id, ...servicesData[id] }))
-    .filter((service) => service.title);
-
+  const post = getBlogPost(useParams().slug?.toLowerCase());
+  const contents = useMemo(() => post?.sections.map(({ title }, i) => ({ id: `section-${i + 1}`, title })), [post]);
+  if (!post) return <NotFoundPage />;
   return (
-    <main className={styles.page}>
-      <motion.div className={styles.progress} style={{ scaleX }} />
-
-      <header className={styles.hero}>
-        <div className={styles.iconStack} aria-hidden="true"><span><FiMonitor /></span><span><FiSearch /></span><span><FiTrendingUp /></span></div>
-        <div className={styles.heroMeta}>
-          <Link to="/blog"><FiArrowLeft /> Journal</Link>
-          <div><span>{post.category}</span><span><FiClock /> {post.readTime}</span></div>
-        </div>
-        <motion.div className={styles.heroCopy} initial="hidden" animate="visible" variants={fadeUp}>
-          <span className={styles.eyebrow}>Field Note / {post.category}</span>
-          <h1>{post.title}</h1>
-          <p>{post.intro}</p>
-        </motion.div>
-        <motion.figure className={styles.heroPhoto} initial={{ opacity: 0, y: 34, rotate: -1 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ duration: .85, ease: [0.16, 1, 0.3, 1] }}>
-          <span className={styles.tape} />
-          <div className={styles.heroBannerVisual}>
-            <img src={post.image} alt={post.imageAlt} width="1376" height="768" fetchPriority="high" />
-            <span className={styles.heroBannerKicker}>BrandPixo Journal <i /> Field note {String(currentIndex + 1).padStart(2, '0')}</span>
-            <span className={styles.heroBannerTitle}>{post.category}<small>Ideas into impact.</small></span>
-            <span className={styles.heroBannerFooter}>STRATEGY · DESIGN · DIGITAL GROWTH</span>
+    <div key={post.slug}>
+      <article className="art" data-tone="light">
+        <header className="art-head">
+          <p className="art-tags">
+            <Link to="/blog">← All articles</Link>
+            <span>{post.category}</span>
+          </p>
+          <Title as="h1" text={accentTitle(post)} />
+          <p className="art-excerpt">{post.excerpt}</p>
+          <div className="art-by">
+            <i aria-hidden="true">{author.initials}</i>
+            <p>
+              <b>{author.name}</b>BrandPixo
+            </p>
+            <p className="art-date">
+              <time dateTime={post.datePublished}>{post.date}</time> · {post.readTime}
+            </p>
           </div>
-          <figcaption>{post.title} <span>· {post.readTime}</span></figcaption>
-        </motion.figure>
-      </header>
-
-      <article className={styles.article}>
-        {relatedRail.length > 0 && <aside className={styles.relatedRail} aria-label="Related blogs">
-          <div className={styles.relatedRailInner}>
-            <span className={styles.relatedLabel}>Keep reading</span>
-            <h2>Related blogs</h2>
-            <div className={styles.relatedList}>
-              {relatedRail.map((item, index) => (
-                <Link key={item.slug} to={`/blog/${item.slug}`} className={styles.relatedCard}>
-                  <img src={item.image} alt={item.imageAlt} width="1376" height="768" loading="lazy" />
-                  <div>
-                    <span>0{index + 1} / {item.category}</span>
-                    <h3>{item.title}</h3>
-                    <small>{item.readTime} <FiArrowUpRight /></small>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </aside>}
-
-        <div className={styles.articleContent}>
-        <div className={styles.openingGrid}><p className={styles.lead}>{post.excerpt}</p></div>
-
-        {post.sections.map((section, index) => (
-          <React.Fragment key={section.title}>
-            <motion.section id={`section-${index + 1}`} className={styles.articleSection} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-80px' }} variants={fadeUp}>
-              <span>{String(index + 1).padStart(2, '0')} / Insight</span>
-              <h2>{section.title}</h2>
-              {section.paragraphs?.map((paragraph) => <p key={paragraph}>{renderRich(paragraph, styles.textLink)}</p>)}
-              {section.body && <p>{section.body}</p>}
-              {section.blocks?.map(renderBlock)}
-              {section.table && renderTable(section.table)}
-              {section.list && <ul className={styles.articleList}>{section.list.map((item) => <li key={item}>{renderRich(item, styles.textLink)}</li>)}</ul>}
-              {section.faqs && <div className={styles.articleFaqs}>{section.faqs.map((item) => <div key={item.q}><h3>{item.q}</h3><p>{item.a}</p></div>)}</div>}
-              {section.closing && <p>{renderRich(section.closing, styles.textLink)}</p>}
-              {section.link && <Link className={styles.inlineLink} to={section.link.to}>{section.link.label} <FiArrowUpRight /></Link>}
-              {section.links && <div className={styles.serviceLinks}>{section.links.map((link) => <Link key={link.to} to={link.to}>{link.label} <FiArrowUpRight /></Link>)}</div>}
-            </motion.section>
-
-            {index === 0 && (
-              <>
-                <blockquote>{post.pullQuote}</blockquote>
-                {relatedPosts.length > 0 && <div className={styles.photoPair}>
-                  <figure><span>Related perspective</span><img src={imageOne} alt={relatedPosts[0]?.imageAlt || post.imageAlt} width="1376" height="768" loading="lazy" /><figcaption>{relatedPosts[0]?.title || post.title}</figcaption></figure>
-                  <figure><span>Another angle</span><img src={imageTwo} alt={relatedPosts[1]?.imageAlt || post.imageAlt} width="1376" height="768" loading="lazy" /><figcaption>{relatedPosts[1]?.title || post.title}</figcaption></figure>
-                </div>}
-              </>
-            )}
-
-          </React.Fragment>
-        ))}
-
-        {post.externalLinks?.length > 0 && (
-          <section className={styles.articleSection} aria-labelledby="further-reading">
-            <span>Further reading</span>
-            <h2 id="further-reading">Trusted resources</h2>
-            <p>Explore these official guides and tools to check the recommendations and take the next step.</p>
-            <div className={styles.serviceLinks}>
-              {post.externalLinks.map((resource) => (
-                <a key={resource.url} href={resource.url} target="_blank" rel="noopener noreferrer">
-                  {resource.label} <FiArrowUpRight />
-                </a>
-              ))}
-            </div>
-          </section>
-        )}
-
-        <section className={styles.articleSection} aria-labelledby="related-services">
-          <span>Explore what we do</span>
-          <h2 id="related-services">Put these ideas into practice.</h2>
-          <p>If you are planning a project, explore the BrandPixo services connected to this guide.</p>
-          <div className={styles.serviceLinks}>
-            {relevantServices.map((service) => (
-              <Link key={service.id} to={`/services/${service.id}`}>
-                {service.title} <FiArrowUpRight />
-              </Link>
+        </header>
+        <Reveal className="art-cover" y={40} delay={0.1}>
+          <SoftPic
+            as="figure"
+            src={sized(post.image, 1600)}
+            alt={post.imageAlt}
+            width="1600"
+            height="762"
+            fetchPriority="high"
+          />
+        </Reveal>
+        <div className="art-grid">
+          <Contents items={contents} />
+          <div className="art-text">
+            <aside className="art-note">
+              <Eyebrow>In short</Eyebrow>
+              <p>{post.pullQuote}</p>
+            </aside>
+            <p>{renderRich(post.intro)}</p>
+            {post.sections.map((section, i) => (
+              <Section key={section.title} section={section} no={i + 1} />
             ))}
-            <Link to="/services">All services <FiArrowUpRight /></Link>
-            <Link to="/pricing">Packages and pricing <FiArrowUpRight /></Link>
-            <Link to="/contact">Discuss a project <FiArrowUpRight /></Link>
+
+            {post.externalLinks?.length > 0 && (
+              <section className="art-more">
+                <h2>Trusted resources</h2>
+                <p>Official guides and tools, so you can check the advice and take the next step.</p>
+                <p className="art-links">
+                  {post.externalLinks.map(({ url, label }) => (
+                    <a key={url} href={url} target="_blank" rel="noopener noreferrer">
+                      {label} <Arrow size={14} />
+                    </a>
+                  ))}
+                </p>
+              </section>
+            )}
+            <section className="art-more">
+              <h2>Put these ideas into practice</h2>
+              <p>Planning a project? These BrandPixo services fit this guide.</p>
+              <p className="art-links">
+                {articleServices[post.slug]?.map((id) => {
+                  const service = services.find((item) => item.id === id);
+                  return (
+                    <Link key={id} to={service.to}>
+                      {service.name} <Arrow size={14} />
+                    </Link>
+                  );
+                })}
+              </p>
+            </section>
+            <footer className="art-by">
+              <i aria-hidden="true">{author.initials}</i>
+              <p>
+                <small>Written by</small>
+                <b>{author.name}</b>Practical guidance on brand strategy, digital design and conversion.
+              </p>
+              <Link to="/blog">← All articles</Link>
+            </footer>
+            <Comments slug={post.slug} />
           </div>
-        </section>
-
-        <section className={styles.authorCard}>
-          <div className={styles.authorMark}>MK</div>
-          <div><span>Written by</span><h3>Manjeet Kumar</h3><p>Practical guidance shaped by brand strategy, digital design, and conversion experience.</p><div className={styles.authorTags}><span>Brand strategy</span><span>Digital craft</span></div></div>
-          <Link to="/blog" className={styles.tapLink}>More field notes <FiArrowUpRight /></Link>
-        </section>
-
-        <Link to="/contact" className={`${styles.askButton} hover-target`}>Ask our team <FiArrowUpRight /></Link>
-
-        <BlogComments slug={post.slug} />
-
-        {previousPost && nextPost && <nav className={styles.postNav} aria-label="Article navigation">
-          <Link to={`/blog/${previousPost.slug}`}><span><FiArrowLeft /> Previous</span><strong>{previousPost.title}</strong></Link>
-          <Link to={`/blog/${nextPost.slug}`}><span>Next <FiArrowRight /></span><strong>{nextPost.title}</strong></Link>
-        </nav>}
         </div>
       </article>
-    </main>
+      <Cta
+        title="Ready to put|this to work?"
+        turns={['Let’s talk.', 'We can help.', 'Start small.']}
+        text="Tell us what you need and we will reply within one business day with clear next steps."
+      />
+      <section className="read" data-tone="light">
+        <div className="svc-in">
+          <div className="read-head">
+            <Title text="Keep *reading.*" />
+            <Link to="/blog" className="btn btn-ghost btn-pill">
+              All articles <Arrow size={14} />
+            </Link>
+          </div>
+          <Reveal className="post-grid" each y={40}>
+            {readNext(post).map((other) => (
+              <PostCard key={other.slug} post={other} />
+            ))}
+          </Reveal>
+        </div>
+      </section>
+    </div>
   );
 }

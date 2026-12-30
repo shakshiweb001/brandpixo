@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>BrandPixo art studio</title>
+<link rel="stylesheet" href="/src/styles/fonts.css" />
+<style>body{margin:0;background:#888}</style>
+<script type="importmap">
+{ "imports": {
+  "three": "/art/node_modules/three/build/three.module.js",
+  "three/addons/": "/art/node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<script type="module">
+import { Studio } from './src/engine.js';
+import * as base from './src/scenes.js';
+import * as cards from './src/cards.js';
+import * as objects from './src/objects.js';
+import * as places from './src/places.js';
+import * as crew from './src/crew.js';
+const scenes = { ...base, ...cards, ...objects, ...places, ...crew };
+
+const studio = new Studio();
+const cache = new Map();
+
+// Renders one picture and returns it as a base64 PNG (or JPEG when quality is given).
+window.shoot = async ({ scene, args = {}, ...o }) => {
+  await Promise.all(['700 40px "Bricolage Grotesque"', '700 40px "Space Mono"', 'italic 400 40px "Instrument Serif"'].map((f) => document.fonts.load(f)));
+  const key = scene + JSON.stringify(args);
+  if (!cache.has(key)) { cache.clear(); cache.set(key, await scenes[scene](args)); }
+  const def = cache.get(key);
+  if (def.camera.isPerspectiveCamera) { def.camera.aspect = o.w / o.h; def.camera.updateProjectionMatrix(); }
+  studio.render(def, o);
+  const blob = await new Promise((r) => studio.r.domElement.toBlob(r, o.type || 'image/png', o.quality));
+  const buf = new Uint8Array(await blob.arrayBuffer());
+  let s = ''; for (let i = 0; i < buf.length; i += 32768) s += String.fromCharCode(...buf.subarray(i, i + 32768));
+  return btoa(s);
+};
+window.info = (scene, args = {}, t = 0) => scenes[scene](args).info?.(t);
+window.ready = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "brandpixo-art",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Source for the illustrations in public/art. Only needed to re-render them.",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^25.14.0",
+    "sharp": "^0.34.0",
+    "three": "^0.180.0"
+  }
+}

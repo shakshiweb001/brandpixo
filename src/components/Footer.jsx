@@ -1,92 +1,169 @@
-import React from 'react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { FiArrowUp, FiArrowUpRight, FiInstagram, FiMail, FiMessageCircle } from 'react-icons/fi';
-import { servicesData } from '../data/servicesData';
-import { industryList } from '../data/industriesData';
-import { socialProfiles } from '../data/siteInfo';
-import styles from './Footer.module.scss';
+import Logo, { Mark } from './Logo';
+import Pixo from './Pixo';
+import { Words } from './Title';
+import { EnquireButton } from './Button';
+import { gsap, useMotion } from '../lib/motion';
+import { pages, mainServices, industryLinks, contact, countries } from '../data/site';
 
-const INSTAGRAM = socialProfiles.instagram;
-
-const serviceLinks = Object.keys(servicesData);
+const tools = [
+  'React',
+  'WordPress',
+  'Shopify',
+  'Figma',
+  'WooCommerce',
+  'Google Ads',
+  'Meta Ads',
+  'Search Console',
+  'GA4',
+];
+const extra = [
+  { to: '/services/wordpress', label: 'WordPress' },
+  { to: '/services/ui-ux', label: 'UI/UX design' },
+  { to: '/services/landing-page', label: 'Landing pages' },
+  { to: '/services/social-media', label: 'Social media' },
+];
+const year = new Date().getFullYear();
 
 export default function Footer() {
-  const scrollUp = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
+  const ref = useRef(null);
+  useMotion(ref, (el) => {
+    const line = el.querySelector('.foot-line path');
+    const dot = el.querySelector('.foot-line circle');
+    const length = line.getTotalLength();
+    gsap.set(line, { strokeDasharray: length, strokeDashoffset: length });
+    gsap.set(dot, { scale: 0, transformOrigin: 'center' });
+    gsap
+      .timeline({ scrollTrigger: { trigger: '.foot-title', start: 'top 82%', once: true } })
+      .from('.foot-title .wi', { yPercent: 112, duration: 0.9, ease: 'power3.out', stagger: 0.07 })
+      .to(line, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' }, '-=.35')
+      .to(dot, { scale: 1, duration: 0.35, ease: 'back.out(3)' }, '-=.12');
+    gsap.from('.foot-cols > *', {
+      y: 34,
+      autoAlpha: 0,
+      duration: 0.8,
+      ease: 'power3.out',
+      stagger: 0.1,
+      clearProps: 'all',
+      scrollTrigger: { trigger: '.foot-cols', start: 'top 85%', once: true },
+    });
+  });
   return (
-    <footer className={`dark-section ${styles.footer}`}>
-      <div className={styles.top}>
-        <div className={styles.ctaText}>
-          <span>Let’s work together</span>
-          <p className={styles.ctaHeading}>Ready to elevate your brand?</p>
-          <p>Let's design premium solutions built around your goals.</p>
+    <footer ref={ref} className="foot" data-tone="dark">
+      <div className="foot-card">
+        <svg className="foot-rings" viewBox="0 0 1392 900" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+          {[210, 330, 460, 600, 750].map((r) => (
+            <ellipse key={r} cx="696" cy="560" rx={r * 1.18} ry={r * 0.82} />
+          ))}
+        </svg>
+        <div className="foot-top">
+          <Link to="/" aria-label="BrandPixo home">
+            <Logo />
+          </Link>
+          <div className="nav-side">
+            <EnquireButton size="mono">
+              <Mark /> Start a project
+            </EnquireButton>
+            <button
+              type="button"
+              className="burger"
+              aria-label="Open menu"
+              onClick={() => window.dispatchEvent(new Event('bp:menu'))}
+            >
+              <span />
+              <span />
+            </button>
+          </div>
         </div>
-        <Link to="/contact" className={`${styles.btnPrimary} hover-target`}>
-          Get In Touch <FiArrowUpRight />
-        </Link>
-      </div>
-
-      <div className={styles.middle}>
-        <div className={styles.brand}>
-          <Link to="/" className={styles.logo}>BrandPixo<i>.</i></Link>
-          <p>We are a full-service creative digital agency engineering high-end designs and digital marketing solutions.</p>
+        <h2 className="foot-title">
+          <Words text="Ready to *elevate*|your *brand?*" />
+          <svg className="foot-line" viewBox="0 0 330 46" fill="none" aria-hidden="true">
+            <path d="M6 20C78 7 214 4 316 12C232 14 118 20 64 32C130 25 218 22 262 27C288 30 292 40 274 41C262 41 262 31 280 29" />
+            <circle cx="294" cy="28" r="4.5" />
+          </svg>
+        </h2>
+        <div className="foot-cols">
+          <nav aria-label="Pages">
+            <p>Pages</p>
+            <ul>
+              {pages.map(({ to, label }) => (
+                <li key={to}>
+                  <Link to={to}>{label}</Link>
+                </li>
+              ))}
+            </ul>
+            <p>Industries</p>
+            <ul className="small">
+              {industryLinks.map(({ to, label }) => (
+                <li key={to}>
+                  <Link to={to}>{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="foot-mid">
+            <Pixo />
+            <EnquireButton size="mono" className="foot-quote">
+              Request a quote <Mark />
+            </EnquireButton>
+          </div>
+          <nav aria-label="Services">
+            <p>Services</p>
+            <ul>
+              {mainServices.map(({ to, label }) => (
+                <li key={to}>
+                  <Link to={to}>{label}</Link>
+                </li>
+              ))}
+            </ul>
+            <p>More help</p>
+            <ul className="small">
+              {extra.map(({ to, label }) => (
+                <li key={to}>
+                  <Link to={to}>{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
-
-        <div className={styles.linksCol}>
-          <h4>Agency</h4>
-          <ul>
-            <li><Link to="/about" className="hover-target">About Us</Link></li>
-            <li><Link to="/services" className="hover-target">Our Services</Link></li>
-            <li><Link to="/pricing" className="hover-target">Pricing</Link></li>
-            <li><Link to="/blog" className="hover-target">Journal</Link></li>
-          </ul>
-          <h4 className={styles.linksSubhead}>Industries</h4>
-          <ul>
-            {industryList.map((industry) => (
-              <li key={industry.slug}><Link to={`/industries/${industry.slug}`} className="hover-target">{industry.name}</Link></li>
+        <div className="foot-tape" aria-hidden="true">
+          <div>
+            {[0, 1].map((n) => (
+              <span key={n}>
+                {tools.map((tool, i) => (
+                  <b key={tool} className={i % 3 === 0 ? 'serif' : i % 3 === 1 ? '' : 'mono'}>
+                    {tool}
+                  </b>
+                ))}
+              </span>
             ))}
-          </ul>
+          </div>
         </div>
-
-        <div className={styles.linksCol}>
-          <h4>Services</h4>
+        <div className="foot-end">
+          <p>
+            © {year} <b>BrandPixo</b>. Branding that connects.
+          </p>
+          <p className="foot-areas">
+            <span>We work with</span> {countries.join(' · ')}
+          </p>
           <ul>
-            {serviceLinks.map((id) => (
-              <li key={id}><Link to={`/services/${id}`} className="hover-target">{servicesData[id].title}</Link></li>
-            ))}
+            <li>
+              <a href={contact.instagram} target="_blank" rel="noopener noreferrer">
+                Instagram
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${contact.email}`}>Email</a>
+            </li>
+            <li>
+              <Link to="/privacy-policy">Privacy</Link>
+            </li>
+            <li>
+              <Link to="/terms-and-conditions">Terms</Link>
+            </li>
           </ul>
         </div>
-
-        <div className={styles.linksCol}>
-          <h4>Connect</h4>
-          <ul className={styles.contactList}>
-            <li><a href="mailto:hello@brandpixo.com" className="hover-target"><FiMail /> hello@brandpixo.com</a></li>
-            <li><a href="https://wa.me/917807910801" target="_blank" rel="noreferrer" className="hover-target"><FiMessageCircle /> +91 78079 10801</a></li>
-            <li><a href={INSTAGRAM} target="_blank" rel="noreferrer" className="hover-target"><FiInstagram /> @brandpixo</a></li>
-            <li><Link to="/contact" className="hover-target"><FiArrowUpRight /> Get a Quote</Link></li>
-          </ul>
-          <a href="https://wa.me/917807910801" target="_blank" rel="noreferrer" className={`${styles.qrCard} hover-target`}>
-            <img src="/qr-whatsapp-7807910801.svg" alt="QR code to chat with BrandPixo on WhatsApp at +91 78079 10801" width="96" height="96" loading="lazy" />
-            <span><strong>Scan to chat</strong>WhatsApp<br />+91 78079 10801</span>
-          </a>
-        </div>
-      </div>
-
-      <div className={styles.wordmark} aria-hidden="true">BrandPixo</div>
-
-      <div className={styles.bottom}>
-        <span>&copy; {new Date().getFullYear()} BrandPixo. All rights reserved.</span>
-
-        <nav className={styles.legalLinks} aria-label="Legal">
-          <Link to="/privacy-policy">Privacy Policy</Link>
-          <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
-        </nav>
-
-        <button className={`${styles.backToTop} hover-target`} onClick={scrollUp} aria-label="Back to top">
-          Back to top <FiArrowUp />
-        </button>
       </div>
     </footer>
   );

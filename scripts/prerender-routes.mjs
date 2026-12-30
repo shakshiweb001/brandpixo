@@ -46,10 +46,27 @@ try {
 const shellPath = join(buildDir, 'index.html');
 const shell = await readFile(shellPath, 'utf8'); // original shell, used to detect runtime-only scripts
 const sitemap = await readFile(join(buildDir, 'sitemap.xml'), 'utf8');
-const routes = [...new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
-  .map((match) => new URL(match[1].replace(/&amp;/g, '&')).pathname.replace(/\/+$/, '') || '/'))];
+const routes = [
+  ...new Set(
+    [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+      (match) => new URL(match[1].replace(/&amp;/g, '&')).pathname.replace(/\/+$/, '') || '/',
+    ),
+  ),
+];
 
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.xml': 'application/xml', '.txt': 'text/plain', '.woff2': 'font/woff2' };
+const TYPES = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.json': 'application/json',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.xml': 'application/xml',
+  '.txt': 'text/plain',
+  '.woff2': 'font/woff2',
+};
 
 // Static server with SPA fallback (always serves the untouched shell for unknown paths).
 const server = createServer(async (req, res) => {
@@ -61,7 +78,9 @@ const server = createServer(async (req, res) => {
       res.end(await readFile(file));
       return;
     }
-  } catch { /* fall through to the shell */ }
+  } catch {
+    /* fall through to the shell */
+  }
   res.writeHead(200, { 'Content-Type': 'text/html' });
   res.end(shell);
 });
@@ -96,26 +115,46 @@ async function render(route) {
       document.querySelectorAll('.custom-cursor, .custom-cursor-dot').forEach((node) => node.remove());
       document.body.removeAttribute('style');
       document.documentElement.removeAttribute('style');
-      document.documentElement.className = [...document.documentElement.classList].filter((name) => !name.startsWith('lenis')).join(' ');
+      document.documentElement.className = [...document.documentElement.classList]
+        .filter((name) => !name.startsWith('lenis'))
+        .join(' ');
       if (!document.documentElement.className) document.documentElement.removeAttribute('class');
       // The shell and react-helmet both emit the SEO tags. Keep only the last (route-specific)
       // copy of each and mark it, so the app can swap it for its own copy without duplicates.
-      const seoSelectors = ['title', 'meta[name="description"]', 'meta[name="robots"]', 'meta[name="author"]', 'meta[property^="og:"]', 'meta[property^="article:"]', 'meta[name^="twitter:"]', 'link[rel="canonical"]'];
-      const keyOf = (el) => el.tagName + (el.getAttribute('name') || el.getAttribute('property') || el.getAttribute('rel') || '');
+      const seoSelectors = [
+        'title',
+        'meta[name="description"]',
+        'meta[name="robots"]',
+        'meta[name="author"]',
+        'meta[property^="og:"]',
+        'meta[property^="article:"]',
+        'meta[name^="twitter:"]',
+        'link[rel="canonical"]',
+      ];
+      const keyOf = (el) =>
+        el.tagName + (el.getAttribute('name') || el.getAttribute('property') || el.getAttribute('rel') || '');
       const lastByKey = new Map();
-      [...document.head.children].filter((el) => seoSelectors.some((selector) => el.matches(selector))).forEach((el) => {
-        const key = keyOf(el);
-        // React puts the route <title> before the shell one, so for titles the first copy wins.
-        if (key === 'TITLE' && lastByKey.has(key)) { el.remove(); return; }
-        lastByKey.get(key)?.remove();
-        lastByKey.set(key, el);
-      });
+      [...document.head.children]
+        .filter((el) => seoSelectors.some((selector) => el.matches(selector)))
+        .forEach((el) => {
+          const key = keyOf(el);
+          // React puts the route <title> before the shell one, so for titles the first copy wins.
+          if (key === 'TITLE' && lastByKey.has(key)) {
+            el.remove();
+            return;
+          }
+          lastByKey.get(key)?.remove();
+          lastByKey.set(key, el);
+        });
       lastByKey.forEach((el) => el.setAttribute('data-prerendered', ''));
       // Remove anything that only exists because JS ran (analytics tags injected at runtime).
       document.querySelectorAll('script').forEach((script) => {
         if (script.type === 'application/ld+json') return;
         // Third-party tags (Meta Pixel, GTM, GA) are added at runtime by their own loaders; never bake them in.
-        if (script.src && !script.src.startsWith(location.origin)) { script.remove(); return; }
+        if (script.src && !script.src.startsWith(location.origin)) {
+          script.remove();
+          return;
+        }
         const key = script.getAttribute('src') || script.textContent.trim().slice(0, 60);
         if (key && !original.includes(key)) script.remove();
       });
@@ -146,15 +185,21 @@ async function render(route) {
 
 const results = [];
 const queue = [...routes];
-await Promise.all(Array.from({ length: 4 }, async () => {
-  while (queue.length) results.push(await render(queue.shift()));
-}));
+await Promise.all(
+  Array.from({ length: 4 }, async () => {
+    while (queue.length) results.push(await render(queue.shift()));
+  }),
+);
 await browser.close();
 server.close();
 
 const failed = results.filter((result) => !result.ok);
-const dupes = results.filter((r) => r.ok).reduce((map, r) => map.set(r.title, [...(map.get(r.title) || []), r.route]), new Map());
+const dupes = results
+  .filter((r) => r.ok)
+  .reduce((map, r) => map.set(r.title, [...(map.get(r.title) || []), r.route]), new Map());
 console.log(`Prerendered ${results.length - failed.length}/${results.length} routes.`);
 for (const result of failed) console.warn(`  FAILED ${result.route}: ${result.error}`);
-for (const result of results.filter((r) => r.ok && r.h1Count !== 1)) console.warn(`  h1 count ${result.h1Count} on ${result.route}`);
-for (const [title, list] of dupes) if (list.length > 1) console.warn(`  duplicate title "${title}" on ${list.join(', ')}`);
+for (const result of results.filter((r) => r.ok && r.h1Count !== 1))
+  console.warn(`  h1 count ${result.h1Count} on ${result.route}`);
+for (const [title, list] of dupes)
+  if (list.length > 1) console.warn(`  duplicate title "${title}" on ${list.join(', ')}`);

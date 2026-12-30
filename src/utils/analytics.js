@@ -7,11 +7,15 @@
 //
 // When GTM is configured, add GA4 / Meta Pixel / Google Ads tags inside GTM and use the
 // events pushed to the dataLayer below as triggers. Without GTM, GA4 and the Meta Pixel
-// are loaded directly. Nothing loads when no ID is set, so local dev stays clean.
+// are loaded directly. GTM and GA4 load only when their ID is set. The Meta Pixel falls back to the
+// BrandPixo pixel, but only on the live address, so tests and previews never add false visits.
+
+const LIVE_HOSTS = ['brandpixo.com', 'www.brandpixo.com'];
+const isLive = typeof window !== 'undefined' && LIVE_HOSTS.includes(window.location.hostname);
 
 const GTM_ID = import.meta.env.VITE_GTM_ID;
 const GA4_ID = import.meta.env.VITE_GA4_ID;
-const META_PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID;
+const META_PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID || (isLive ? '1096401016505677' : '');
 
 let initialised = false;
 
@@ -44,7 +48,8 @@ function initGa4() {
 function initMetaPixel() {
   if (window.fbq) return;
   const fbq = function fbq() {
-    fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments);
+    if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+    else fbq.queue.push(arguments);
   };
   fbq.push = fbq;
   fbq.loaded = true;

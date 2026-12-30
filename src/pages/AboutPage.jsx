@@ -1,48 +1,146 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { m as motion } from 'framer-motion';
-import { FiArrowUpRight, FiAward, FiFeather, FiLayers, FiTarget } from 'react-icons/fi';
-import Photo from '../components/Photo';
-import styles from './AboutPage.module.scss';
+import { useRef } from 'react';
+import Reel from '../about/Reel';
+import Values from '../about/Values';
+import Cta from '../components/Cta';
+import { EnquireButton } from '../components/Button';
+import { Arrow } from '../components/Icons';
+import Title, { Eyebrow, Reveal } from '../components/Title';
+import { photos } from '../data/photos';
+import { contact, places } from '../data/site';
+import { gsap, useMotion } from '../lib/motion';
 
-const fadeUp = { hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0, transition: { duration: .7, ease: [0.16, 1, 0.3, 1] } } };
+const crew = [
+  ['plan', 'Strategy', 'Goals and direction'],
+  ['design', 'Design', 'Identity and screens'],
+  ['build', 'Build', 'Development and launch'],
+  ['grow', 'Growth', 'SEO, ads and content'],
+];
 
 export default function AboutPage() {
-  const principles = [
-    { icon: <FiFeather />, title: 'Restraint with purpose', copy: 'Every element earns its place. Good design feels composed, never crowded.' },
-    { icon: <FiTarget />, title: 'Strategy before styling', copy: 'We define the commercial and human objective before choosing the visual direction.' },
-    { icon: <FiAward />, title: 'Craft through delivery', copy: 'The standard stays high from the first concept to the final responsive detail.' }
-  ];
-
+  const root = useRef(null);
+  useMotion(root, (el) => {
+    el.querySelectorAll('.shot').forEach((shot) => {
+      gsap.fromTo(
+        shot.querySelector('img'),
+        { yPercent: -5, scale: 1.12 },
+        {
+          yPercent: 5,
+          scale: 1.12,
+          ease: 'none',
+          scrollTrigger: { trigger: shot, start: 'top bottom', end: 'bottom top', scrub: true },
+        },
+      );
+    });
+  });
   return (
-    <main className={styles.page}>
-      <section className={styles.hero}>
-        <div className={styles.breadcrumbs}><Link to="/">Home</Link><span>/</span><strong>About us</strong></div>
-        <motion.div initial="hidden" animate="visible" variants={fadeUp}>
-          <span>Independent digital studio</span>
-          <h1>A web design and branding studio.<br /><mark>Serious about impact.</mark></h1>
-        </motion.div>
-        <div className={styles.heroBottom}><p>BrandPixo brings strategy, design, development, and growth thinking together for brands ready to show up with greater clarity.</p><div className={styles.iconStack} aria-hidden="true"><span><FiTarget /></span><span><FiLayers /></span><span><FiFeather /></span></div></div>
-      </section>
-
-      <section className={styles.story}>
-        <div className={styles.photoCollage}>
-          <figure><Photo name="aboutPlanning" width={1200} height={1080} sizes="(max-width: 1024px) min(82vw, 560px), 45vw" /></figure>
-          <figure><Photo name="aboutNotes" width={640} height={800} sizes="(max-width: 1024px) min(42vw, 280px), 23vw" /></figure>
+    <div ref={root}>
+      <section className="about" data-tone="light">
+        <div className="about-in">
+          <Eyebrow>About us</Eyebrow>
+          <div className="about-head">
+            <Title as="h1" text="A web design|& *branding studio.*" />
+            <Reveal as="p" className="lead" delay={0.25}>
+              Strategy, design, development and growth in one place, for brands that want to be clear and easy to find.
+            </Reveal>
+          </div>
+          <Reveal as="figure" className="shot is-wide" y={50} delay={0.15}>
+            <img src="/photos/team.webp" alt={photos.hero.alt} width="1760" height="1100" fetchPriority="high" />
+            <figcaption>Planned together · India × worldwide</figcaption>
+          </Reveal>
         </div>
-        <div className={styles.storyCopy}><span>Our story</span><h2>Built for brands that have outgrown ordinary.</h2><p>We created BrandPixo to close the gap between beautiful creative work and practical business outcomes. That means positioning with substance, interfaces people understand, and technology that performs quietly in the background.</p><p>Our approach stays collaborative and direct. You work with the people shaping the strategy and making the work—not layers of account management.</p><Link to="/contact">Start a conversation <FiArrowUpRight /></Link></div>
       </section>
 
-      <section className={styles.beliefBand}><span>What we believe</span><h2>Premium isn’t a visual effect.<br />It’s the feeling of <em>everything working.</em></h2></section>
-
-      <section className={styles.principles}>
-        <div className={styles.sectionHeading}><span>How we work</span><h2>Clarity at every stage.</h2><p>A focused process keeps decisions considered, momentum visible, and the final experience coherent.</p></div>
-        <div className={styles.principleGrid}>{principles.map((item, index) => <motion.article key={item.title} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-70px' }} variants={fadeUp}><div><span>0{index + 1}</span>{item.icon}</div><h3>{item.title}</h3><p>{item.copy}</p></motion.article>)}</div>
+      <section className="story" data-tone="light">
+        <div className="about-in">
+          <Title text="Built for brands|that outgrew|*ordinary.*" />
+          <Reveal>
+            <p>
+              We created BrandPixo to close the gap between beautiful creative work and practical business results. That
+              means positioning with substance, screens people understand and technology that works quietly in the
+              background.
+            </p>
+            <p>
+              Our approach stays direct. You work with the people shaping the strategy and making the work, not with
+              layers of account management.
+            </p>
+            <EnquireButton variant="line" size="hero">
+              Start a conversation <Arrow size={16} />
+            </EnquireButton>
+          </Reveal>
+        </div>
       </section>
 
-      <section className={styles.processStrip}><span>One connected studio</span><div><strong>Strategy</strong><small>Positioning and direction</small></div><div><strong>Design</strong><small>Identity and experience</small></div><div><strong>Build</strong><small>Development and launch</small></div></section>
+      <section className="crew" data-tone="light">
+        <div className="about-in">
+          <header>
+            <div>
+              <Eyebrow>One connected studio</Eyebrow>
+              <Title text="Four skills,|*one* team." />
+            </div>
+            <Reveal as="p">A website, a brand and a campaign work best when the same people plan them together.</Reveal>
+          </header>
+          <Reveal as="ul" className="crew-grid" each y={50}>
+            {crew.map(([art, name, role]) => (
+              <li key={art}>
+                <span>
+                  <img src={`/photos/crew/${art}.webp`} alt="" width="604" height="756" loading="lazy" />
+                </span>
+                <h3>{name}</h3>
+                <p>{role}</p>
+              </li>
+            ))}
+          </Reveal>
+        </div>
+      </section>
 
-      <section className={styles.cta}><span>Bring us the ambition</span><h2>Let’s make your brand<br /><em>impossible to overlook.</em></h2><p>Tell us what you’re building and where you want it to go.</p><Link to="/contact">Begin your project <FiArrowUpRight /></Link></section>
-    </main>
+      <Reel />
+      <Values />
+
+      <section className="belief" data-tone="light">
+        <div className="about-in">
+          <Reveal as="figure" className="shot" y={50}>
+            <img
+              src="/photos/cards/planning.webp"
+              alt={photos.aboutPlanning.alt}
+              width="1040"
+              height="930"
+              loading="lazy"
+            />
+          </Reveal>
+          <div>
+            <Eyebrow>What we believe</Eyebrow>
+            <Title text="Premium is the feeling of *everything working.*" />
+            <Reveal as="p">
+              It is not a visual effect. It is a page that loads quickly, reads clearly and makes the next step obvious.
+              That is the standard we work towards on every project.
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section className="where" data-tone="dark">
+        <div className="about-in">
+          <Eyebrow>Where we work</Eyebrow>
+          <Title text="India *×* worldwide." />
+          <Reveal className="where-grid" each y={40}>
+            {places.map(({ name, tag, text }, i) => (
+              <article key={name}>
+                {i === 0 && <img src="/photos/skyline.webp" alt="" loading="lazy" />}
+                <p className="spots-tag">{tag}</p>
+                <h3>{name}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </Reveal>
+          <p className="hello-lines">
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer">
+              {contact.phone}
+            </a>
+          </p>
+        </div>
+      </section>
+      <Cta title="Let’s make|your brand" turns={['easy to find.', 'hard to forget.', 'clear.', 'stand out.']} />
+    </div>
   );
 }

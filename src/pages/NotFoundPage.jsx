@@ -1,21 +1,24 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { FiArrowRight } from 'react-icons/fi';
-import styles from './NotFoundPage.module.scss';
+import Button from '../components/Button';
+import Flaps from '../components/Flaps';
+import { Arrow } from '../components/Icons';
+import Pixo from '../components/Pixo';
+import Title from '../components/Title';
 
 export default function NotFoundPage() {
   return (
-    <main className={styles.page}>
-      <div className={styles.code} aria-hidden="true">404</div>
-      <div className={styles.content}>
-        <span>Wrong turn / right direction</span>
-        <h1>This page doesn’t exist.</h1>
-        <p>The link may have moved, but your next digital idea still has somewhere to go.</p>
-        <div className={styles.actions}>
-          <Link to="/">Return home <FiArrowRight /></Link>
-          <Link to="/services">Explore BrandPixo services</Link>
-        </div>
+    <section className="lost" data-tone="dark" data-quiet>
+      <Flaps text="404" className="is-huge is-hot" />
+      <Title as="h1" text="This stop does *not exist.*" />
+      <p>The page may have moved, or the address has a small typo. These links will get you back on track.</p>
+      <div>
+        <Button to="/" size="hero">
+          Go to the home page <Arrow size={16} />
+        </Button>
+        <Button to="/services" variant="outline" size="hero">
+          See our services
+        </Button>
       </div>
-    </main>
+      <Pixo />
+    </section>
   );
 }

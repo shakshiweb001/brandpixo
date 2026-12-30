@@ -1,265 +1,55 @@
-import React, { useEffect, useState } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
-import { m as motion } from 'framer-motion';
-import {
-  FiArrowRight,
-  FiArrowUpRight,
-  FiCheck,
-  FiChevronDown,
-  FiMail,
-  FiPlus
-} from 'react-icons/fi';
-import { FaWhatsapp } from 'react-icons/fa';
-import { blogPosts } from '../data/blogPosts';
-import { relatedServices, serviceReading } from '../data/internalLinks';
+import { useParams } from 'react-router-dom';
+import Cta from '../components/Cta';
+import Faq from '../components/Faq';
+import BuildHero from '../service/BuildHero';
+import Checks from '../service/Checks';
+import { GoodToKnow, Included } from '../service/Details';
+import Editor from '../service/Editor';
+import Fit from '../service/Fit';
+import Looks from '../service/Looks';
+import Onward, { Reading } from '../service/Onward';
+import Showcase from '../service/Showcase';
+import Track from '../service/Track';
+import ZoomHero from '../service/ZoomHero';
+import { servicePages } from '../data/servicePages';
 import { servicesData } from '../data/servicesData';
-import styles from './ServiceDetailPage.module.scss';
-import Photo from '../components/Photo';
-import StackedCheck from '../components/StackedCheck';
+import { accentLast } from '../lib/text';
+import NotFoundPage from './NotFoundPage';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 26 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] } }
+// "Let’s make | your store | easy to use." The last part keeps changing.
+const website = ['your website', ['load fast.', 'win trust.', 'get found.', 'bring leads.']];
+const closing = {
+  shopify: ['your store', ['easy to use.', 'load fast.', 'win trust.', 'stand out.']],
+  'landing-page': ['your next page', ['load fast.', 'win trust.', 'bring leads.']],
+  'brand-identity': ['your brand', ['easy to remember.', 'stand out.', 'look right.']],
+  'graphic-design': ['your designs', ['stand out.', 'look right.', 'print sharp.']],
+  'ui-ux': ['your product', ['easy to use.', 'feel clear.', 'look right.']],
+  'social-media': ['your feed', ['worth following.', 'stand out.', 'win trust.']],
+  'performance-marketing': ['your ads', ['bring leads.', 'easy to track.', 'stand out.']],
 };
 
 export default function ServiceDetailPage() {
-  const { serviceId } = useParams();
-  const navigate = useNavigate();
-  const service = servicesData[serviceId];
-  const [openFaq, setOpenFaq] = useState(0);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    setOpenFaq(0);
-  }, [serviceId]);
-
-  if (!service) {
-    return (
-      <main className={styles.page}>
-        <div className={styles.notFound}>
-          <h1>Digital marketing service not found.</h1>
-          <Link to="/services">Back to services</Link>
-        </div>
-      </main>
-    );
-  }
-
-  const otherServices = Object.entries(servicesData)
-    .filter(([id]) => id !== serviceId)
-    .slice(0, 2);
-  const readingPosts = (serviceReading[serviceId] || []).map((slug) => blogPosts.find((post) => post.slug === slug)).filter(Boolean);
-  const pairedServices = (relatedServices[serviceId] || []).filter(([id]) => servicesData[id]);
-  const faqItems = service.defaultFaqs === false ? service.faqs : [
-    ...service.faqs,
-    {
-      q: `What is included in a ${service.title} engagement?`,
-      a: 'Discovery, strategic direction, production, quality assurance, and a polished final handover are included. Your exact deliverables are confirmed before work begins.'
-    },
-    {
-      q: 'How long does the project usually take?',
-      a: `Most ${service.title.toLowerCase()} projects move from kickoff to delivery within four to eight weeks, depending on scope and feedback speed.`
-    },
-    {
-      q: 'How do feedback and revisions work?',
-      a: 'Feedback is gathered at clear milestones. Every phase includes focused refinement before approval, keeping decisions calm and progress predictable.'
-    }
-  ];
-
+  const id = useParams().serviceId?.toLowerCase();
+  const service = servicesData[id];
+  const page = servicePages[id];
+  if (!service || !page) return <NotFoundPage />;
+  const Hero = page.zoom ? ZoomHero : BuildHero;
+  const [subject, turns] = closing[id] || website;
   return (
-    <main className={styles.page}>
-      <section className={styles.titleBanner}>
-        <motion.div className={styles.bannerInner} initial={{ y: 16 }} animate={{ y: 0 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>
-          <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
-            <Link to="/">Home</Link><span>/</span><Link to="/services">Services</Link><span>/</span><strong>{service.title}</strong>
-          </nav>
-          <span className={styles.kicker}>{service.category}</span>
-          <h1>{service.heading || <>{service.title} <em>Services</em></>}</h1>
-          <p className={styles.lead}>{service.tagline}</p>
-          <div className={styles.bannerActions}>
-            <Link to="/contact" className={styles.bannerPrimary}>Start a project <FiArrowUpRight /></Link>
-            <a href="https://wa.me/917807910801" target="_blank" rel="noreferrer" className={styles.bannerSecondary}><FaWhatsapp /> WhatsApp an expert</a>
-          </div>
-          <ul className={styles.bannerFeatures} aria-label={`What's included in ${service.title}`}>
-            {service.features.slice(0, 4).map((feature) => <li key={feature.title}>{feature.title}</li>)}
-          </ul>
-        </motion.div>
-      </section>
-
-      <section className={styles.detailLayout}>
-        <div className={styles.mainColumn}>
-          <motion.div className={styles.heroMedia} initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75 }}>
-            <Photo name={serviceId} width={1600} height={960} sizes="(max-width: 1100px) 94vw, 900px" priority />
-            <span>{service.category}</span>
-          </motion.div>
-
-          <div className={styles.sectionIntro}>
-            <span className={styles.eyebrow}><FiPlus /> What we offer</span>
-            <h2>{service.title}</h2>
-            <p>{service.aboutText}</p>
-          </div>
-
-          <div className={styles.offerGrid}>
-            <article>
-              <span>Core features</span>
-              <ul>
-                {service.features.map((feature) => <li key={feature.title}><span className={styles.stackedIcon}><i /><i /><FiCheck /></span><span>{feature.title}</span></li>)}
-              </ul>
-            </article>
-            <article>
-              <span>What this improves</span>
-              <ul>
-                {service.benefits.map((benefit) => <li key={benefit.title}><span className={styles.stackedIcon}><i /><i /><FiCheck /></span><span>{benefit.title}</span></li>)}
-                <li><span className={styles.stackedIcon}><i /><i /><FiCheck /></span><span>Thoughtful quality assurance</span></li>
-                <li><span className={styles.stackedIcon}><i /><i /><FiCheck /></span><span>Clear final handover</span></li>
-              </ul>
-            </article>
-          </div>
-
-          {service.features.some((feature) => feature.desc) && (
-            <div className={styles.detailBlock}>
-              <span className={styles.eyebrow}>What's included</span>
-              <h2>{service.featuresHeading || `What our ${service.title.toLowerCase()} covers`}</h2>
-              <div className={styles.detailGrid}>
-                {service.features.map((feature) => (
-                  <article key={feature.title}>
-                    <h3>{feature.title}</h3>
-                    <p>{feature.desc}</p>
-                  </article>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {(service.contentSections || []).map((section) => (
-            <div className={styles.detailBlock} key={section.title}>
-              <h2>{section.title}</h2>
-              {(section.paragraphs || []).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              {section.list && (
-                <ul className={styles.detailList}>
-                  {section.list.map((item) => <li key={item}><StackedCheck /> <span>{item}</span></li>)}
-                </ul>
-              )}
-            </div>
-          ))}
-
-          {service.process?.length > 0 && (
-            <div className={styles.detailBlock}>
-              <span className={styles.eyebrow}>How we work</span>
-              <h2>{service.processHeading || `Our ${service.title.toLowerCase()} process`}</h2>
-              <ol className={styles.processList}>
-                {service.process.map((step, index) => (
-                  <li key={step.title}>
-                    <strong>{String(index + 1).padStart(2, '0')}</strong>
-                    <div><h3>{step.title}</h3><p>{step.desc}</p></div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
-
-          {service.technologies?.length > 0 && (
-            <div className={styles.detailBlock}>
-              <span className={styles.eyebrow}>Tools we use</span>
-              <div className={styles.toolTags}>
-                {service.technologies.map((tool) => <span key={tool}>{tool}</span>)}
-              </div>
-            </div>
-          )}
-
-          <div className={styles.whyChoose}>
-            <span className={styles.eyebrow}>Why choose BrandPixo</span>
-            <h3>{service.tagline}</h3>
-            <p>We combine strategic clarity with high-end execution, so the finished work feels distinctive, performs reliably, and stays useful as your business grows.</p>
-            <div className={styles.reasons}>
-              {['Senior-led expertise', 'Tailored strategy', 'Refined creative craft', 'Results-oriented delivery'].map((reason) => (
-                <span key={reason}><StackedCheck /> {reason}</span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <aside className={styles.sidebar}>
-          <div className={styles.sideHeading}><span>Explore</span><h3>Other Services</h3></div>
-          {otherServices.map(([id, item]) => (
-            <Link className={`${styles.serviceLink} hover-target`} to={`/services/${id}`} key={id}>
-              <span>{item.category}</span>
-              <strong>{item.title}</strong>
-              <FiArrowUpRight />
-            </Link>
-          ))}
-          <div className={styles.contactCard}>
-            <span>Start a conversation</span>
-            <a href="https://wa.me/917807910801" target="_blank" rel="noreferrer"><FaWhatsapp /><div><small>WhatsApp an expert</small><strong>+91 78079 10801</strong></div></a>
-            <a href="mailto:hello@brandpixo.com"><FiMail /><div><small>Email us</small><strong>hello@brandpixo.com</strong></div></a>
-            <Link to="/contact" className={`${styles.ctaLink} hover-target`}>Get in touch <FiArrowRight /></Link>
-          </div>
-        </aside>
-      </section>
-
-      {(readingPosts.length > 0 || pairedServices.length > 0) && (
-        <section className={styles.related}>
-          {readingPosts.length > 0 && (
-            <div>
-              <span className={styles.eyebrow}><FiPlus /> From the journal</span>
-              <h2>Helpful reading</h2>
-              <div className={styles.relatedList}>
-                {readingPosts.map((post) => (
-                  <Link key={post.slug} to={`/blog/${post.slug}`} className={`${styles.relatedItem} hover-target`}>
-                    <img src={post.image} alt="" width="1376" height="768" loading="lazy" decoding="async" />
-                    <div><span>{post.category}</span><strong>{post.title}</strong></div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
-          {pairedServices.length > 0 && (
-            <div>
-              <span className={styles.eyebrow}><FiPlus /> Often combined</span>
-              <h2>Services that work well together</h2>
-              <div className={styles.relatedList}>
-                {pairedServices.map(([id, reason]) => (
-                  <Link key={id} to={`/services/${id}`} className={`${styles.relatedItem} hover-target`}>
-                    <Photo name={id} width={400} height={240} sizes="132px" alt="" />
-                    <div><strong>{servicesData[id].title}</strong><small>{reason}</small></div>
-                  </Link>
-                ))}
-              </div>
-              <Link to="/services" className={styles.relatedAll}>View all services <FiArrowUpRight /></Link>
-            </div>
-          )}
-        </section>
-      )}
-
-      <section className={styles.faqSection}>
-        <div className={styles.faqHeader}>
-          <span className={styles.eyebrow}><FiPlus /> FAQs</span>
-          <h2>Frequently asked questions</h2>
-        </div>
-        <div className={styles.faqList}>
-          {faqItems.map((faq, index) => {
-            const isOpen = openFaq === index;
-            return (
-              <div className={`${styles.faqItem} ${isOpen ? styles.open : ''}`} key={faq.q}>
-                <button onClick={() => setOpenFaq(isOpen ? null : index)} aria-expanded={isOpen} aria-label={`${isOpen ? 'Close' : 'Open'} answer: ${faq.q}`}>
-                  <span>{faq.q}</span><FiChevronDown />
-                </button>
-                <div className={styles.faqAnswer} aria-hidden={!isOpen}>
-                  <div><p>{faq.a}</p></div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className={styles.bottomCta}>
-        <div><span>Build with BrandPixo</span><h2>Is your business ready for the <em>digital leap?</em></h2><p>Let’s shape a premium digital experience around your next stage of growth.</p></div>
-        <div className={styles.ctaContact}>
-          <a href="https://wa.me/917807910801" target="_blank" rel="noreferrer"><FaWhatsapp /><span><small>WhatsApp an expert</small><strong>+91 78079 10801</strong></span></a>
-          <a href="mailto:hello@brandpixo.com"><FiMail /><span><small>Email us</small><strong>hello@brandpixo.com</strong></span></a>
-          <Link to="/contact" className={`${styles.ctaLink} hover-target`}>Start your project <FiArrowRight /></Link>
-        </div>
-      </section>
-    </main>
+    <div key={id} className="svc">
+      <Hero id={id} service={service} page={page} />
+      <Fit service={service} page={page} />
+      <Looks id={id} look={page.look} />
+      <Checks kind={page.checks} benefits={service.benefits} />
+      {page.editor && <Editor kind={page.editor} />}
+      {page.showcase && <Showcase />}
+      <Included service={service} icons={page.icons} />
+      <GoodToKnow service={service} art={page.notes} />
+      <Track title={accentLast(service.processHeading)} steps={service.process} />
+      <Faq light items={service.faqs} title="Fair *questions.*" />
+      <Reading id={id} />
+      <Onward id={id} />
+      <Cta title={`Let’s make|${subject}`} turns={turns} />
+    </div>
   );
 }

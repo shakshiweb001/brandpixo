@@ -1,90 +1,96 @@
-import React from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FiArrowRight, FiArrowUpRight, FiLayers, FiPenTool, FiTrendingUp } from 'react-icons/fi';
+import SoftPic from '../components/SoftPic';
+import PostCard, { Byline } from '../components/PostCard';
+import { Arrow, ArrowDown } from '../components/Icons';
+import Title, { Accent, Eyebrow, Reveal } from '../components/Title';
 import { blogPosts } from '../data/blogPosts';
-import styles from './BlogPage.module.scss';
+import { accentTitle, sized } from '../lib/posts';
+
+const STEP = 6; // articles shown below the latest one, and added by the button
+const groups = [...new Set(blogPosts.map((post) => post.category))].map((name) => [
+  name,
+  blogPosts.filter((post) => post.category === name).length,
+]);
 
 export default function BlogPage() {
+  const [group, setGroup] = useState('All');
+  const [limit, setLimit] = useState(STEP);
+  const [latest, ...rest] = group === 'All' ? blogPosts : blogPosts.filter((post) => post.category === group);
+  const total = rest.length + 1;
+  const shown = Math.min(total, limit + 1);
+  const choose = (name) => {
+    setGroup(name);
+    setLimit(STEP);
+  };
+
   return (
-    <main className={styles.page}>
-      <section className={styles.hero}>
-        <div className={styles.breadcrumbs}><Link to="/">Home</Link><span>/</span><strong>Journal</strong></div>
-
-        <div className={styles.iconStack} aria-hidden="true">
-          <span><FiPenTool /></span>
-          <span><FiLayers /></span>
-          <span><FiTrendingUp /></span>
-        </div>
-
-        <div className={styles.heroTitle}>
-          <span className={styles.eyebrow}>BrandPixo Journal</span>
-          <h1>Web design and SEO advice.<br /><mark>Sharper brands.</mark></h1>
-        </div>
-
-        {blogPosts[0] && (
-          <Link to={`/blog/${blogPosts[0].slug}`} className={styles.featured} aria-label={`Read the latest article: ${blogPosts[0].title}`}>
-            <div className={styles.featuredVisual}>
-              <img src={blogPosts[0].image} alt={blogPosts[0].imageAlt} width="1376" height="768" fetchPriority="high" />
-              <span className={styles.visualKicker}>BrandPixo Journal <i /> 01 / 09</span>
-              <span className={styles.visualStamp}>Ideas<br />that move<br /><em>business.</em></span>
-              <span className={styles.visualIndex}>FIELD NOTES · {blogPosts[0].category}</span>
-            </div>
-            <div className={styles.featuredBody}>
-              <span className={styles.featuredLabel}>Latest article</span>
-              <h2>{blogPosts[0].title}</h2>
-              <p>{blogPosts[0].excerpt}</p>
-              <div className={styles.featuredMeta}><span>{blogPosts[0].category}</span><span>{blogPosts[0].readTime}</span></div>
-              <span className={styles.featuredCta}>Read article <FiArrowUpRight /></span>
-            </div>
-          </Link>
-        )}
-
-        <div className={styles.heroBottom}>
-          <span className={styles.quoteMark}>“</span>
-          <div className={styles.statementCard}>
-            <h2>Clear thinking.<br />No empty trends.</h2>
-            <p>Practical perspectives on premium design, brand trust, and growth-focused digital experiences.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.journal}>
-        <div className={styles.sectionHeading}>
-          <h2>Fresh from<br /><span>the studio.</span></h2>
-          <p>Considered reads for ambitious teams building a more trusted and effective digital presence.</p>
-        </div>
-
-        <div className={styles.blogGrid}>
-          {blogPosts.map((post, index) => (
-            <article className={`${styles.blogCard} ${index === 1 ? styles.accentCard : ''}`} key={post.slug}>
-              <div className={styles.cardImage}>
-                <img src={post.image} alt={post.imageAlt} width="1376" height="768" loading="lazy" decoding="async" />
-                <span className={styles.cardImageTop}>BP JOURNAL <i /> {String(index + 1).padStart(2, '0')}</span>
-                <span className={styles.cardImageBottom}>{post.category}</span>
-                <span className={styles.cardImageCorner} aria-hidden="true">↗</span>
-              </div>
-              <div className={styles.cardBody}>
-                <div className={styles.blogMeta}><span>0{index + 1} · {post.category}</span><span>{post.readTime}</span></div>
-                <h3>{post.title}</h3>
-                <p>{post.excerpt}</p>
-                <Link to={`/blog/${post.slug}`} className={`${styles.cardLink} hover-target`} aria-label={`Read ${post.title}`}><FiArrowUpRight /></Link>
-              </div>
-            </article>
+    <section className="blog" data-tone="light">
+      <div className="blog-in">
+        <Eyebrow>Blog</Eyebrow>
+        <Title as="h1" text="Web design & SEO *tips.*" />
+        <Reveal as="p" className="lead" delay={0.2}>
+          Plain-language guides on websites, branding and getting found, with steps you can use this week.
+        </Reveal>
+        <Reveal className="blog-chips" role="group" aria-label="Filter articles by topic" delay={0.3}>
+          {[['All', blogPosts.length], ...groups].map(([name, count]) => (
+            <button key={name} type="button" aria-pressed={group === name} onClick={() => choose(name)}>
+              {name} <i>{count}</i>
+            </button>
           ))}
-        </div>
+        </Reveal>
+        <p className="blog-count" aria-live="polite">
+          {total} {total === 1 ? 'article' : 'articles'}
+        </p>
 
-        <div className={styles.cardCount}><span>01</span><div><i /></div><span>0{blogPosts.length}</span></div>
-      </section>
+        <article key={latest.slug} className="blog-first">
+          <Link to={`/blog/${latest.slug}`}>
+            <SoftPic
+              className="post-pic"
+              src={sized(latest.image, 1240)}
+              width="1240"
+              height="775"
+              fetchPriority="high"
+            />
+            <span className="blog-first-text">
+              <span className="post-meta">
+                <span className="blog-latest">{group === 'All' ? 'Latest' : 'Newest here'}</span>
+                <b>{latest.category}</b>
+                {latest.readTime}
+              </span>
+              <h2>
+                <Accent text={accentTitle(latest)} />
+              </h2>
+              <span className="post-line">{latest.excerpt}</span>
+              <Byline post={latest} />
+              <span className="blog-read">
+                Read the article{' '}
+                <i>
+                  <Arrow size={16} />
+                </i>
+              </span>
+            </span>
+          </Link>
+        </article>
 
-      <section className={styles.cta}>
-        <span className={styles.eyebrow}>Ready to make an impression?</span>
-        <h2>Let’s shape<br /><em>your digital presence.</em></h2>
-        <p>Bring clarity, character, and performance together in one premium experience.</p>
-        <div>
-          <a href="mailto:hello@brandpixo.com">Email BrandPixo</a>
-          <Link to="/contact" className="hover-target">Start a project <FiArrowRight /></Link>
+        {rest.length > 0 && (
+          <div className="post-grid">
+            {rest.map((post, i) => (
+              <PostCard key={post.slug} post={post} hidden={i >= limit} />
+            ))}
+          </div>
+        )}
+        <div className="blog-more">
+          {shown < total && (
+            <button type="button" className="btn btn-line" onClick={() => setLimit(limit + STEP)}>
+              Load more articles <ArrowDown size={15} />
+            </button>
+          )}
+          <p>
+            Showing {shown} of {total}
+          </p>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
   );
 }

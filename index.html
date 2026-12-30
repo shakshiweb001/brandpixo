@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
     <meta name="google-site-verification" content="b5eUZ8VjAIK1PnIvj-bpUUE5hp2uuqS4O_s4oB6eM6E" />
@@ -7,38 +7,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="BrandPixo" />
-    <meta name="theme-color" content="#F7F5F2" />
+    <meta name="theme-color" content="#F6F3EC" />
     <link rel="manifest" href="/site.webmanifest" />
     <title>BrandPixo | Branding, Web Design & Digital Marketing Agency</title>
-    <!-- Fonts are self-hosted (see src/styles/fonts.css); preload the two used above the fold -->
-    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/instrument-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
     <script>
       (function () {
+        var root = document.documentElement;
+        // Deep links that GitHub Pages sent to 404.html come back as /?p=/the/path
         var redirect = new URLSearchParams(window.location.search).get('p');
-        if (redirect) window.history.replaceState(null, '', redirect);
+        if (redirect && redirect.charAt(0) === '/' && redirect.charAt(1) !== '/') window.history.replaceState(null, '', redirect);
+        // The logo intro plays once per visit and never for people who prefer reduced motion.
+        try {
+          if (!sessionStorage.getItem('bp-intro') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('intro');
+        } catch (error) { /* private mode: skip the intro */ }
+        root.dataset.t0 = String(Math.round(performance.now()));
       }());
     </script>
-    <!-- Meta Pixel Code -->
-    <script>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '1096401016505677');
-      fbq('track', 'PageView');
-    </script>
-    <!-- End Meta Pixel Code -->
+    <style>
+      #ld{display:none}
+      html.intro{overflow:hidden;background:#f6f3ec}
+      html.intro #ld{position:fixed;inset:0;z-index:999;display:grid;place-items:center;pointer-events:none}
+      #ld i{position:absolute;inset:0;background:#f6f3ec;transition:opacity .65s ease .12s}
+      #ld svg{position:relative;width:min(430px,72vw);overflow:visible;fill:none;stroke:#161513;stroke-width:42;transform-origin:0 0}
+      #ld .lf{fill:#161513;stroke:none}
+      .ls,.ll,.la{opacity:0}
+      .ls{animation:ldfly .56s cubic-bezier(.34,1.56,.64,1) var(--d) both;transform-origin:1751px 953.8px}
+      .lr{stroke-dasharray:552.9;stroke-dashoffset:552.9;animation:lddraw .52s ease-in-out .62s forwards;transform-origin:1751px 953.8px;transform:rotate(-90deg)}
+      .ll{animation:ldrise .42s cubic-bezier(.2,.7,.2,1) var(--d) both}
+      .la{stroke:#faac5c;stroke-linecap:round;animation:ldpop .5s cubic-bezier(.34,1.56,.64,1) var(--d) both;transform-origin:1751px 953.8px}
+      .lo{transform-origin:1751px 953.8px;animation:ldspin .65s cubic-bezier(.5,0,.2,1) 1.05s both}
+      @keyframes ldfly{0%{opacity:0;transform:translate(var(--x),var(--y)) scale(.2)}35%{opacity:1}100%{opacity:1;transform:none}}
+      @keyframes lddraw{to{stroke-dashoffset:0}}
+      @keyframes ldrise{from{opacity:0;transform:translateY(120px)}to{opacity:1;transform:none}}
+      @keyframes ldpop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+      @keyframes ldspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+      html.intro-out #ld i{opacity:0}
+      html.intro-out #ld svg{transition:transform .76s cubic-bezier(.65,0,.2,1)}
+    </style>
   </head>
   <body>
-    <noscript><img height="1" width="1" style="display:none"
-      src="https://www.facebook.com/tr?id=1096401016505677&ev=PageView&noscript=1"
-      alt=""
-    /></noscript>
+    <div id="ld" aria-hidden="true"><i></i><svg viewBox="100 700 1816 446"><g class="ll" style="--d:640ms"><path d="M124 738V953.8a89 89 0 1 1 178 0a89 89 0 1 1 -178 0"/></g><g class="ll" style="--d:678ms"><path d="M368 857V1051M368 953C368 903 401 867.5 459 867.5"/></g><g class="ll" style="--d:716ms"><path d="M482 953.8a89 89 0 1 1 178 0a89 89 0 1 1 -178 0M662 857V1051"/></g><g class="ll" style="--d:754ms"><path d="M735 857V1051M735 950C735 902 764 867.5 809 867.5S883.5 902 883.5 950V1051"/></g><g class="ll" style="--d:792ms"><path d="M946 953.8a89 89 0 1 1 178 0a89 89 0 1 1 -178 0M1124.5 738V1051"/></g><g class="ll" style="--d:830ms"><path d="M1188 953.8a89 89 0 1 1 178 0a89 89 0 1 1 -178 0M1188 953.8V1137"/></g><g class="ll" style="--d:868ms"><path d="M1429 857V1051"/><path class="lf" d="M1400 794a29 28.5 0 1 1 58 0a29 28.5 0 1 1 -58 0"/></g><g class="ll" style="--d:906ms"><path class="lf" d="M1466.9 857H1518.3L1559.7 915.3L1602.1 857H1653.9L1585.4 951.5L1656 1051H1604.5L1559.4 987.4L1513.2 1051H1461.4L1533.7 951.2Z"/></g><path class="ls" style="--x:149px;--y:-540px;--d:60ms" d="M1751.0 865.8A88 88 0 0 1 1796.3 878.3"/><path class="ls" style="--x:438px;--y:-349px;--d:102ms" d="M1802.7 882.6A88 88 0 0 1 1832.0 919.4"/><path class="ls" style="--x:559px;--y:-25px;--d:144ms" d="M1834.7 926.6A88 88 0 0 1 1836.8 973.5"/><path class="ls" style="--x:467px;--y:309px;--d:186ms" d="M1834.7 981.0A88 88 0 0 1 1808.8 1020.2"/><path class="ls" style="--x:196px;--y:524px;--d:228ms" d="M1802.7 1025.0A88 88 0 0 1 1758.7 1041.5"/><path class="ls" style="--x:-149px;--y:540px;--d:270ms" d="M1751.0 1041.8A88 88 0 0 1 1705.7 1029.3"/><path class="ls" style="--x:-438px;--y:349px;--d:312ms" d="M1699.3 1025.0A88 88 0 0 1 1670.0 988.2"/><path class="ls" style="--x:-559px;--y:25px;--d:354ms" d="M1667.3 981.0A88 88 0 0 1 1665.2 934.1"/><path class="ls" style="--x:-467px;--y:-309px;--d:396ms" d="M1667.3 926.6A88 88 0 0 1 1693.2 887.4"/><path class="ls" style="--x:-196px;--y:-524px;--d:438ms" d="M1699.3 882.6A88 88 0 0 1 1743.3 866.1"/><circle class="lr" cx="1751" cy="953.8" r="88"/><g class="lo"><path class="la" style="--d:500ms" d="M1740 793C1786 795 1823 823 1834 861"/><path class="la" style="--d:590ms" d="M1728 730C1816 731 1893 784 1894 866"/></g></svg></div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

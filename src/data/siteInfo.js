@@ -11,9 +11,3 @@ export const siteInfo = {
 export const socialProfiles = {
   instagram: 'https://www.instagram.com/brandpixo/',
 };
-
-// "City, State, India" with whatever is known.
-export const locationLabel = () => {
-  const { locality, region, country } = siteInfo.address;
-  return [locality, region, country].filter(Boolean).join(', ');
-};
